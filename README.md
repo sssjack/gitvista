@@ -150,6 +150,10 @@ npm run package:mac -- --arm64   # 只构建 Apple Silicon；Intel 用 --x64
 
 多仓库批量操作按仓库报告成功、失败和跳过。它们不是一个跨仓库事务：某个仓库失败，不会撤回其他仓库已经完成的提交或推送。
 
+### SSH 远程工作区（实验性）
+
+通过仓库选择菜单连接已有的 Linux Git 项目。在远端执行 Git，不需要在本地重复克隆，也不需要 SMB/SSHFS。支持密钥、SSH agent 或 `~/.ssh/config` 主机别名，以及状态、历史、差异、暂存提交、分支和常见同步、集成操作。详见 [SSH 远程工作区使用说明](docs/remote-ssh-workspace.md)。
+
 ### 2. 看修改，再提交
 
 左边选择文件，右边看差异。**Diff / Full Code** 切换差异和完整源码，**Unified / Split** 切换统一和并排视图。

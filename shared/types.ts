@@ -58,6 +58,13 @@ export interface MiniBarApi {
   onFrame(listener: (frame: MiniFrame) => void): () => void;
 }
 export interface GitVistaApi {
+  sshConnect(config: SshWorkspaceConfig): Promise<SshWorkspace>;
+  sshList(): Promise<SshWorkspace[]>;
+  sshDisconnect(id: string): Promise<void>;
+  sshSnapshot(id: string, limit?: number): Promise<SshSnapshot>;
+  sshCommitFiles(id: string, hash: string): Promise<GitCommitFile[]>;
+  sshDiff(id: string, request: SshDiffRequest): Promise<DiffResult>;
+  sshAction(id: string, request: SshAction): Promise<ActionResult>;
   resourceUsage(): Promise<ResourceUsage>;
   clearRuntimeCache(): Promise<ResourceUsage>;
   settings(): Promise<AppSettings>;
@@ -110,3 +117,10 @@ export interface ResourceUsage {
   privateBytes: number;
   sampledAt: string;
 }
+
+// Remote workspace paths belong to Linux, not the desktop filesystem.
+export interface SshWorkspaceConfig { host: string; user?: string; port?: number; directory: string; identityFile?: string }
+export interface SshWorkspace { id: string; config: SshWorkspaceConfig; name: string }
+export interface SshSnapshot { branch: string; upstream: string; ahead: number; behind: number; files: GitFile[]; commits: GitCommit[]; branches: GitBranch[]; remotes: string[]; hasMore: boolean; operation: string; head: string; index?: string }
+export interface SshDiffRequest { kind: 'working' | 'staged' | 'commit'; path: string; oldPath?: string; hash?: string }
+export interface SshAction { type: 'stage' | 'unstage' | 'discard' | 'commit' | 'switch' | 'branchCreate' | 'branchRename' | 'branchDelete' | 'fetch' | 'pull' | 'push' | 'merge' | 'rebase' | 'cherryPick' | 'reset' | 'resolve' | 'continue' | 'abort' | 'skip'; ref?: string; name?: string; message?: string; paths?: string[]; mode?: string; expectedHead?: string; expectedIndex?: string }

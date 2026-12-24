@@ -1,0 +1,54 @@
+.ssh-panel { position: fixed; inset: 44px 12px 12px; z-index: 110; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:0 18px 80px #0008; overflow:hidden; color:var(--text); }
+.ssh-head { display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--border); }
+.ssh-head span { color:var(--text-muted); flex:1; font-size:12px; }
+.ssh-layout { flex:1; min-height:0; display:grid; grid-template-columns:230px minmax(0,1fr); }
+.ssh-connections { padding:12px; background:var(--panel-soft); border-right:1px solid var(--border); overflow:auto; }
+.ssh-connections h3,.ssh-workbench h3 { font-size:13px; margin:14px 0 9px; color:var(--text-muted); }
+.ssh-connections .primary-button { width:100%; }
+.ssh-project { display:flex; align-items:center; gap:4px; border-radius:6px; margin:4px 0; }
+.ssh-project.selected,.ssh-commit-rows button.selected { background:var(--accent-bg); }
+.ssh-project > button:first-child { display:flex; min-width:0; flex-direction:column; align-items:flex-start; text-align:left; flex:1; padding:8px; }
+.ssh-project small,.ssh-repo-bar small { display:block; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+.ssh-main { display:flex; flex-direction:column; min-height:0; min-width:0; overflow:auto; padding:12px; gap:10px; }
+.ssh-connect { max-width:550px; width:100%; margin:20px auto; display:grid; gap:12px; }
+.ssh-connect h2 { margin:0; font-size:22px; }
+.ssh-connect p,.ssh-help { font-size:12px; color:var(--text-muted); line-height:1.6; margin:0; }
+.ssh-form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ssh-repo-bar,.ssh-ops,.ssh-tool,.ssh-operation,.ssh-file-actions,.ssh-history-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ssh-repo-bar > div { flex:1; min-width:0; }
+.ssh-branch { display:flex; align-items:center; gap:5px; color:var(--text-muted); margin-right:auto; }
+.ssh-ops button,.ssh-file-actions button,.ssh-operation button,.ssh-tool select,.ssh-history-head select,.ssh-ops select { border:1px solid var(--border); border-radius:5px; padding:5px 8px; background:var(--panel-raised); color:var(--text); }
+.ssh-ops button { display:flex; align-items:center; gap:4px; }
+.ssh-tool { padding:10px; background:var(--panel-raised); border:1px solid var(--border); border-radius:6px; align-items:flex-end; }
+.ssh-tool .form-field { flex:1; min-width:110px; }
+.ssh-workbench { display:grid; grid-template-columns:minmax(200px, .8fr) minmax(280px, 1.4fr); grid-template-rows:minmax(260px, 1fr) minmax(190px,.8fr); min-height:490px; flex:1; gap:8px; }
+.ssh-workbench > section { display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; border:1px solid var(--border); border-radius:7px; padding:10px; }
+.ssh-workbench h3 { margin:0 0 7px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ssh-changes textarea { resize:vertical; min-height:50px; margin:8px 0; padding:7px; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:5px; }
+.ssh-file-list,.ssh-history-scroll { flex:1; min-height:50px; overflow:auto; }
+.ssh-file { display:flex; align-items:center; gap:5px; min-height:30px; }
+.ssh-file span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
+.ssh-file button,.ssh-commit-files button { padding:4px; color:var(--accent); }
+.ssh-file .ssh-conflict { color:var(--red); }
+.ssh-preview > .diff-viewer { flex:1; min-height:0; }
+.ssh-history { grid-column:1/-1; }
+.ssh-history-head h3 { margin-right:auto; }
+.ssh-history-graph { display:flex; align-items:flex-start; min-width:0; }
+.ssh-history-graph svg { flex-shrink:0; }
+.ssh-commit-rows { flex:1; min-width:0; }
+.ssh-commit-rows button { width:100%; height:34px; display:flex; align-items:center; gap:8px; padding:0 8px; text-align:left; }
+.ssh-commit-rows button:hover { background:var(--hover); }
+.ssh-commit-rows button span { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.ssh-commit-rows button small { max-width:20%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--text-muted); }
+.ssh-commit-files { display:flex; flex-wrap:wrap; align-items:center; gap:7px; max-height:80px; overflow:auto; padding-top:6px; }
+.ssh-error,.ssh-output,.ssh-operation { padding:9px; border:1px solid var(--border); border-radius:5px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.ssh-error { color:var(--red); background:var(--red-bg); }
+.ssh-output { max-height:140px; overflow:auto; font-size:12px; margin:0; }
+.ssh-operation { color:var(--yellow); background:var(--yellow-bg); }
+@media(max-width:850px){.ssh-layout{grid-template-columns:175px minmax(0,1fr)}.ssh-workbench{grid-template-columns:1fr;grid-template-rows:250px 300px 220px;min-height:790px}.ssh-history{grid-column:1}}
+.ssh-confirm-backdrop { position:absolute; inset:0; background:#0008; display:grid; place-items:center; padding:16px; z-index:2; }
+.ssh-confirm { background:var(--panel); border:1px solid var(--border); border-radius:9px; padding:18px; width:min(100%,530px); box-shadow:0 14px 40px #0007; }
+.ssh-confirm h3 { margin:0 0 12px; }
+.ssh-confirm pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:40vh; overflow:auto; color:var(--text-muted); }
+.ssh-history-graph > .interactive-commit-graph { position:relative; inset:auto; display:block; flex:0 0 auto; }
+.ssh-file button { min-width:28px; white-space:nowrap; font-variant-numeric:tabular-nums; border-radius:4px; background:var(--panel-raised); }

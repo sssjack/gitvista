@@ -1,3 +1,4 @@
+import { SshWorkspaceService } from './ssh-workspace';
 import { setBundledGit, setBundledGitPreferred } from './git-runtime';
 import { maintainRuntimeCache, resourceUsage, clearRuntimeCache } from './resource-service';
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell } from 'electron';
@@ -297,7 +298,15 @@ function handle(channel: string, fn: (...args: any[]) => unknown) {
     catch (error) { throw localized(error); }
   });
 }
+const sshWorkspaces = new SshWorkspaceService();
 function installHandlers() {
+  handle('gv:ssh:connect', config => withOperation(() => sshWorkspaces.connect(config)));
+  handle('gv:ssh:list', () => sshWorkspaces.list());
+  handle('gv:ssh:disconnect', id => sshWorkspaces.disconnect(id));
+  handle('gv:ssh:snapshot', (id, limit) => withOperation(() => sshWorkspaces.snapshot(id, limit)));
+  handle('gv:ssh:files', (id, hash) => withOperation(() => sshWorkspaces.commitFiles(id, hash)));
+  handle('gv:ssh:diff', (id, request) => withOperation(() => sshWorkspaces.diff(id, request)));
+  handle('gv:ssh:action', (id, request) => withOperation(() => sshWorkspaces.action(id, request)));
   handle('gv:resources', resourceUsage);
   handle('gv:resources:clear', clearRuntimeCache);
   ipcMain.on('gv:query:cancel', (event, requestKey) => {

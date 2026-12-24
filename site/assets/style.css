@@ -607,3 +607,9 @@ footer {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* Remote-worktree architecture (not a simulated application screenshot). */
+.ssh-feature-diagram .ssh-diagram { padding: 26px; display: grid; justify-items: center; gap: 9px; }
+.ssh-diagram > div { display: grid; gap: 5px; text-align: center; padding: 15px 18px; width: min(100%, 330px); border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.ssh-diagram > div b { font-size: 15px; }
+.ssh-diagram > div span, .ssh-diagram-link { color: var(--text-muted); font-size: 12px; }

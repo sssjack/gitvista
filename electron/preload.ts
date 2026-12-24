@@ -1,6 +1,13 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import type { GitVistaApi } from '../shared/types';
 const api: GitVistaApi = {
+  sshConnect: config => ipcRenderer.invoke('gv:ssh:connect', config),
+  sshList: () => ipcRenderer.invoke('gv:ssh:list'),
+  sshDisconnect: id => ipcRenderer.invoke('gv:ssh:disconnect', id),
+  sshSnapshot: (id, limit) => ipcRenderer.invoke('gv:ssh:snapshot', id, limit),
+  sshCommitFiles: (id, hash) => ipcRenderer.invoke('gv:ssh:files', id, hash),
+  sshDiff: (id, request) => ipcRenderer.invoke('gv:ssh:diff', id, request),
+  sshAction: (id, request) => ipcRenderer.invoke('gv:ssh:action', id, request),
   resourceUsage: () => ipcRenderer.invoke('gv:resources'),
   clearRuntimeCache: () => ipcRenderer.invoke('gv:resources:clear'),
   settings: () => ipcRenderer.invoke('gv:settings'),
