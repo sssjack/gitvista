@@ -9,6 +9,11 @@
 <meta name="keywords" content="GitVista,Git 客户端,Git GUI,Windows Git 工具,多仓库管理,MinGit,提交预览,Git 可视化" />
 <meta name="author" content="GitVista" />
 <link rel="canonical" href="https://sssjack.github.io/gitvista/" />
+<link rel="alternate" hreflang="zh-CN" href="https://sssjack.github.io/gitvista/" />
+<link rel="alternate" hreflang="en" href="https://sssjack.github.io/gitvista/en.html" />
+<link rel="alternate" hreflang="ja" href="https://sssjack.github.io/gitvista/ja.html" />
+<link rel="alternate" hreflang="x-default" href="https://sssjack.github.io/gitvista/" />
+
 <meta property="og:type" content="website" />
 <meta property="og:title" content="GitVista — 看清每一次变更，再放心按下提交" />
 <meta property="og:description" content="面向 Windows 和 macOS 的 Git 桌面工作台。Windows 内置 Git、多仓库工作区、先预览再推送、迷你快捷提交、12 套主题、中英双语。" />
@@ -18,6 +23,8 @@
 <link rel="icon" href="assets/icon.png" />
 <link rel="stylesheet" href="assets/style.css" />
 <link rel="stylesheet" href="assets/download-menu.css" />
+<link rel="stylesheet" href="assets/language.css" />
+<script src="assets/language.js" defer></script>
 <script src="assets/download-menu.js" defer></script>
 <script>
 // 在首屏绘制前套用主题，避免刷新时闪一下另一种配色。
@@ -49,6 +56,10 @@
       <a href="#report">实测报告</a>
       <a href="#guide">使用说明</a>
     </nav>
+    <details class="language-picker">
+      <summary aria-label="选择语言" title="选择语言"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></svg><span>中文</span></summary>
+      <nav aria-label="选择语言" class="language-options"><a href="index.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="en.html" lang="en" hreflang="en">English</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a></nav>
+    </details>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明亮 / 深色主题" title="切换明亮 / 深色主题">
       <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4.2" />
@@ -105,7 +116,7 @@
         <span class="chip"><i class="dot g"></i><b>先预览</b> 再推送</span>
         <span class="chip"><i class="dot"></i><b>12</b> 套主题</span>
         <span class="chip"><i class="dot y"></i><b>4</b> 档界面字号</span>
-        <span class="chip"><i class="dot g"></i><b>100%</b> 本地运行</span>
+        <span class="chip"><i class="dot g"></i><b>100%</b> 独立桌面客户端</span>
       </div>
     </div>
 
@@ -122,7 +133,7 @@
     <div class="sec-head">
       <span class="eyebrow">为什么用它</span>
       <h2>不是「又一个 Git 客户端」，是把那些反复切窗口的琐事收进一个窗口</h2>
-      <p>下面六件事，是 GitVista 与大多数客户端真正拉开差距的地方。每一条都能在安装包里直接验证。</p>
+      <p>以下要点，是 GitVista 与大多数客户端真正拉开差距的地方。每一条都能在安装包里直接验证。</p>
     </div>
 
     <div class="grid grid-3">

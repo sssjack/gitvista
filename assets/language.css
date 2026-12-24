@@ -1,0 +1,55 @@
+/* Site language picker, independent of the app's own UI language. */
+.nav-inner { gap: 14px; }
+.nav-links { min-width: 0; gap: 0; }
+.nav-links a { padding-inline: 8px; white-space: nowrap; }
+.language-picker { position: relative; flex: none; }
+.language-picker > summary {
+  display: flex; align-items: center; gap: 6px; height: 34px;
+  padding: 0 9px; list-style: none; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.language-picker > summary::-webkit-details-marker { display: none; }
+.language-picker > summary::after {
+  content: ""; width: 5px; height: 5px; border-bottom: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg);
+}
+.language-picker[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.language-picker > summary:hover, .language-picker[open] > summary { color: var(--text); background: var(--hover); }
+.language-picker > summary:focus-visible, .language-options a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.language-options {
+  position: absolute; z-index: 55; top: calc(100% + 9px); right: 0;
+  min-width: 144px; padding: 5px; background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+}
+.language-options a { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: var(--radius); font-size: 13px; }
+.language-options a:hover { background: var(--hover); }
+.language-options [aria-current="page"] { color: var(--accent); font-weight: 700; }
+.language-options [aria-current="page"]::after { content: "✓"; margin-left: 10px; }
+html[lang="en"] .js-zoomable::after { content: "Click to zoom"; }
+html[lang="ja"] .js-zoomable::after { content: "クリックして拡大"; }
+html[lang="ja"] .hero h1 { letter-spacing: -.025em; }
+@media (max-width: 1080px) {
+  .nav-links a { padding-inline: 5px; font-size: 12px; }
+  .nav-inner { gap: 10px; }
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .language-picker { margin-left: auto; }
+  .nav .download-picker { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .nav-inner { gap: 7px; width: calc(100% - 24px); }
+  .brand { gap: 5px; font-size: 14px; }
+  .brand img { width: 23px; height: 23px; }
+  .brand small { display: none; }
+  .language-picker > summary { gap: 4px; padding: 0 6px; font-size: 12px; }
+  .language-picker > summary svg { width: 13px; height: 13px; }
+  .nav-cta { padding: 7px 9px; gap: 4px; font-size: 12px; }
+  .nav-cta svg { display: none; }
+  .theme-btn { width: 31px; height: 34px; }
+}
+@media (max-width: 340px) {
+  .language-picker > summary svg { display: none; }
+  .nav-inner { gap: 5px; width: calc(100% - 16px); }
+}

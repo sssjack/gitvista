@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark light" />
+<title>GitVista — Review every change, commit with confidence | Desktop Git workspace for Windows and macOS</title>
+<meta name="description" content="GitVista is a desktop Git workspace for Windows and macOS: bundled MinGit on Windows, system Git on macOS, a unified multi-repository workspace, detailed push previews, Mini Bar quick commits, 12 themes, and Chinese/English app interfaces. Includes a measured resource usage report and a complete guide." />
+<meta name="keywords" content="GitVista,Git client,Git GUI,Windows Git tool,multi-repository management,MinGit,commit preview,Git visualization" />
+<meta name="author" content="GitVista" />
+<link rel="canonical" href="https://sssjack.github.io/gitvista/en.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://sssjack.github.io/gitvista/" />
+<link rel="alternate" hreflang="en" href="https://sssjack.github.io/gitvista/en.html" />
+<link rel="alternate" hreflang="ja" href="https://sssjack.github.io/gitvista/ja.html" />
+<link rel="alternate" hreflang="x-default" href="https://sssjack.github.io/gitvista/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="GitVista — Review every change, commit with confidence" />
+<meta property="og:description" content="A desktop Git workspace for Windows and macOS. Bundled Git on Windows, multi-repository workspaces, push previews, Mini Bar quick commits, 12 themes, and Chinese/English app interfaces." />
+<meta property="og:url" content="https://sssjack.github.io/gitvista/en.html" />
+<meta property="og:image" content="https://sssjack.github.io/gitvista/assets/img/workbench-084.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/download-menu.css" />
+<link rel="stylesheet" href="assets/language.css" />
+<script src="assets/language.js" defer></script>
+<script src="assets/download-menu.js" defer></script>
+<script>
+// 在首屏绘制前套用主题，避免刷新时闪一下另一种配色。
+// 默认深色；用户点过切换按钮后以 localStorage 为准。
+(function () {
+  try {
+    var saved = localStorage.getItem('gitvista-site-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) { /* 隐私模式下 localStorage 不可用，保持默认深色 */ }
+})();
+</script>
+</head>
+<body>
+
+<!-- ============================================================ 导航 -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="GitVista icon" />
+      GitVista <small>0.9.9</small>
+    </a>
+    <nav class="nav-links">
+      <a href="#why">Benefits</a>
+      <a href="#scenes">Use cases</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#report">Benchmarks</a>
+      <a href="#guide">Guide</a>
+    </nav>
+    <details class="language-picker">
+      <summary aria-label="Language" title="Language"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></svg><span>EN</span></summary>
+      <nav aria-label="Language" class="language-options"><a href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="en.html" lang="en" hreflang="en" aria-current="page">English</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a></nav>
+    </details>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark themes" title="Switch between light and dark themes">
+      <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
+      </svg>
+      <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" />
+      </svg>
+    </button>
+    <details class="download-picker"><summary class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+      Download
+    </summary><div class="download-options">
+  <p class="download-options-label">Choose your platform</p>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 installer</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M-series chips · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel chips · macOS 13+</small></a>
+  <a class="download-all" href="#download">All downloads and installation instructions →</a>
+</div></details>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================================================ Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1>Review every change.<br />Commit with <em>confidence</em>.</h1>
+      <p class="hero-sub">
+        Modified several projects, opened eight terminals, and still not sure which repository you pushed? GitVista is a desktop Git workspace for Windows and macOS, designed to make those everyday tasks easier when you're constantly switching contexts.
+      </p>
+      <div class="hero-actions">
+        <details class="download-picker"><summary class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+          Download for Windows / Mac
+        </summary><div class="download-options">
+  <p class="download-options-label">Choose your platform</p>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 installer</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M-series chips · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel chips · macOS 13+</small></a>
+  <a class="download-all" href="#download">All downloads and installation instructions →</a>
+</div></details>
+        <a class="btn btn-ghost" href="#compare">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Compare with other clients
+        </a>
+      </div>
+      <p class="hero-note">Windows x64 · macOS Apple Silicon / Intel · No account required · Chinese and English app interfaces</p>
+
+      <div class="hero-stats">
+        <span class="chip"><i class="dot"></i><b>Multi-repository</b> workspace</span>
+        <span class="chip"><i class="dot g"></i><b>Preview</b> before pushing</span>
+        <span class="chip"><i class="dot"></i><b>12</b> themes</span>
+        <span class="chip"><i class="dot y"></i><b>4</b> UI font sizes</span>
+        <span class="chip"><i class="dot g"></i><b>100%</b> desktop client</span>
+      </div>
+    </div>
+
+    <figure class="shot hero-shot">
+      <img src="assets/img/workbench-084.png" alt="GitVista workspace: local changes on the left, side-by-side diff on the right, and commit history below" width="1560" height="1000" />
+      <figcaption>Workspace: local changes, side-by-side diffs, and commit history on one screen. Screenshots use demo data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 优势 -->
+<section class="section sec-soft" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why GitVista</span>
+      <h2>More than another Git client: one window for the tasks that keep you switching windows</h2>
+      <p>The features below are what set GitVista apart from most clients. Try them yourself in the installed app.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.6l1.7 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Open a parent folder to manage an entire workspace</h3>
+        <p>Automatically discover child repositories and view their status and history together. Pull in batches and preview before pushing. Each repository reports its own result, so you know exactly what succeeded and what needs attention.</p>
+        <span class="tag">Workspace</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Know exactly what you're about to commit</h3>
+        <p>The working tree and staging area are shown separately. Select files and review each diff. If the content changes after a preview, GitVista asks for confirmation again, so you don't commit something different from what you reviewed.</p>
+        <span class="tag">Push Preview</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.4 6.6h4a3 3 0 0 1 3 3v1M8.4 17.4h4a3 3 0 0 0 3-3v-1"/></svg></div>
+        <h3>Explore history without jumping between windows</h3>
+        <p>The commit graph, file tree, changes, and complete historical source code are connected. Trace how a file evolved directly through its history.</p>
+        <span class="tag">Interactive Graph</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.6"/><path d="M6 12h12M6 16h12M6 20h8"/></svg></div>
+        <h3>A full workspace, with a tiny desktop shortcut</h3>
+        <p>The Mini Bar supports pulling, recent commits, quick commits, and push previews. It snaps to the screen edge and collapses, staying ready without taking over your desktop.</p>
+        <span class="tag">Mini Bar</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Get started without configuring Git first</h3>
+        <p>Windows packages include MinGit 2.47.1. Open a local repository without relying on the system PATH. If you need a different configuration, choose your full system Git in Settings.</p>
+        <span class="tag">Bundled Git</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M13.5 2.5A9 9 0 0 1 21.5 10.5h-8z"/></svg></div>
+        <h3>Resource usage with defined limits and measurable results</h3>
+        <p>History is loaded in pages; logs and graphs render only visible items; large files use paginated parsing; stale queries are cancelled; and automatic refresh pauses in the tray. Settings show memory and cache usage and let you clear rebuildable data.</p>
+        <span class="tag">Budgeted</span>
+      </article>
+
+      <article class="card wide">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h7l2 2h5v3"/><path d="M8 20l3-8 3 4 2-3 2 4"/></svg></div>
+        <h3>Designed for your eyes and the way you work</h3>
+        <p>Five light and seven dark themes; Chinese/English switching; four UI font sizes and a separate code font size; word wrap; unified and side-by-side diffs. Drag panel boundaries and history columns to resize them.</p>
+        <span class="tag">12 Themes · i18n · Resizable</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 场景 -->
+<section class="section" id="scenes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Everyday workflows</span>
+      <h2>Four real-world scenarios: see what GitVista saves you from doing</h2>
+      <p>Not just a list of features, but the actions you actually take throughout the day.</p>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">01</div>
+      <div>
+        <h3>Backend and full-stack developers maintaining several repositories</h3>
+        <p>Open a parent folder containing your projects. GitVista discovers each child repository and lists its current branch, ahead/behind commit counts, and uncommitted changes. Pull everything in the morning, and preview and push before you finish for the day.</p>
+        <p class="pain"><b>Before:</b> Open one terminal per repository or a pile of client tabs, then count which repositories you still need to push.</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">02</div>
+      <div>
+        <h3>Developers who want one last look before committing</h3>
+        <p>The working tree and staging area appear in separate lists. Checking a file selects it; it doesn't stage it. Open any file to inspect the side-by-side diff and decide whether a change belongs in the commit. Push Preview also lists outgoing commits, files, and the target remote.</p>
+        <p class="pain"><b>Before:</b> Run <code>git add .</code> only to find that a temporary debug file got included, or realize after pushing that you chose the wrong branch.</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">03</div>
+      <div>
+        <h3>When you just want to make a quick commit without opening a large window</h3>
+        <p>Dock the Mini Bar at the edge of the screen. It stays narrow until you hover over it. While coding, expand it, enter a commit message, and create a local commit. Preview when you're ready to push. Collapse it to keep your desktop clear.</p>
+        <p class="pain"><b>Before:</b> Switch to your Git client, wait for it to load, commit a tiny typo fix, then switch back.</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">04</div>
+      <div>
+        <h3>Git newcomers and Windows users who prefer a ready-to-use setup</h3>
+        <p>The Windows installer includes MinGit. Open a repository after installing, without separately installing Git for Windows, configuring PATH, or adjusting terminal encoding. Each action includes a plain-language explanation: Fetch checks what is new on the remote; Pull integrates remote changes.</p>
+        <p class="pain"><b>Before:</b> Install a client only to get stuck at the first step with “Git executable not found.”</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:46px">
+      <figure class="shot">
+        <img src="assets/img/workspace-workbench-091.png" alt="Multi-repository workspace overview" loading="lazy" />
+        <figcaption>Multi-repository workspace: each repository reports its own status and results</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/push-preview.png" alt="Push Preview panel" loading="lazy" />
+        <figcaption>Push Preview: double-check commits, files, and the target before executing</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 功能 -->
+<section class="section sec-soft" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Features in detail</span>
+      <h2>Replace uncertainty with information you can see</h2>
+      <p>Each section shows a real action in the interface, with screenshots to illustrate it.</p>
+    </div>
+
+    <div class="feature-row" id="remote-ssh">
+      <div class="feature-copy">
+        <span class="eyebrow">0.9.9 · Experimental</span>
+        <h3>A dedicated Git workspace for remote development</h3>
+        <p>If only the IDE runs on Windows while the actual source code and Git working tree live on a Linux server, GitVista's SSH remote workspace can connect directly to the server and run Git in the original repository, without another clone or filesystem mapping.</p>
+        <ul class="feature-list">
+          <li><span><b>Connect to the original project</b> · Host, port, username, remote directory, or an SSH config alias; supports system keys and SSH agent</span></li>
+          <li><span><b>Visual management</b> · Inspect status, branch graph, history and side-by-side diffs; stage and commit; manage multiple remote projects</span></li>
+          <li><span><b>Remote Git commands</b> · Fetch, fast-forward-only pull, standard push, branching, merge, rebase, cherry-pick, reset and conflict resolution</span></li>
+          <li><span><b>Secure connection</b> · Strict server fingerprint verification, version checks before commit and push, and no stored passwords</span></li>
+        </ul>
+        <p>This experimental feature was added in 0.9.9 and requires system OpenSSH with key authentication. The original local repository workspace remains independent. Windows and macOS installers are now available; end-to-end real remote server scenarios still need trial validation. <a href="https://github.com/sssjack/gitvista/blob/main/docs/remote-ssh-workspace.md">Read the setup guide</a>.</p>
+      </div>
+      <figure class="shot feature-shot ssh-feature-diagram">
+        <div class="ssh-diagram">
+          <div><b>Windows workspace</b><span>IDE · GitVista</span></div><span class="ssh-diagram-link">↓ SSH</span>
+          <div><b>Linux development server</b><span>Original project · Git CLI · .git</span></div><span class="ssh-diagram-link">↓ Git remote protocol</span>
+          <div><b>GitHub / GitLab</b><span>Existing server-side Git credentials</span></div>
+        </div>
+        <figcaption>Remote workspace architecture diagram · Not a screenshot of the installed application</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-copy">
+        <h3>Review changes before committing</h3>
+        <p>Choose a file on the left and inspect its diff on the right. <b>Diff / Full Code</b> switches between diffs and full source code; <b>Unified / Split</b> switches between unified and side-by-side views. Checking files simply selects them, without staging. You confirm batch staging, unstaging, committing, or amending the last commit.</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Separate working tree and staging area</b>, so you do not accidentally include changes you didn't intend to commit.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Side-by-side diffs and full source</b>, with the context of each change visible at a glance.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Push Preview rechecks</b> HEAD, branch, remote, and index. If anything changed, refresh first.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Subsequent unstaged changes</b> cannot silently slip into a staged commit you've reviewed.</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img class="only-dark" src="assets/img/clean-diff-dark.png" alt="Side-by-side diff view" loading="lazy" />
+        <img class="only-light" src="assets/img/clean-diff-light.png" alt="Side-by-side diff view (light theme)" loading="lazy" />
+        <figcaption>Side-by-side diffs: review even long changes line by line</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="feature-copy">
+        <h3>Explore history without loading the entire repository into memory</h3>
+        <p>Filter history by text, hash, regex, branch, author, date, and path. Filters apply to the Git history itself, not just the currently loaded page. The commit graph, file tree, changes, and full historical source are connected. Click nodes or edges to locate related commits.</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Commit history: <b>up to 250 entries per page</b>; file history: <b>100 entries per page</b>, with previous and next page controls.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>The commit graph and list <b>render only visible items</b>, so long histories don't create huge amounts of DOM.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Large files and diffs are paginated in chunks of <b>400 lines / about 128 KiB</b>, while keeping access to the complete content through pagination.</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img class="only-dark" src="assets/img/interactive-graph-dark.png" alt="Interactive commit graph" loading="lazy" />
+        <img class="only-light" src="assets/img/interactive-graph-light.png" alt="Interactive commit graph (light theme)" loading="lazy" />
+        <figcaption>Interactive commit graph: click nodes or edges to find commits</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-copy">
+        <h3>Fetch, pull, and push each have a distinct role</h3>
+        <p>The interface doesn't assume you've memorized Git terminology; each action explains what it does. The toolbox covers branches, tags, stash, merge, regular rebase, cherry-pick, revert, reset, worktrees, patches and submodules. Destructive actions require confirmation; force push always uses <code>--force-with-lease</code>.</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Fetch:</b> see what is new on the remote · <b>Pull:</b> fast-forward only by default, stops on divergence.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Conflict resolution:</b> choose ours / theirs, or edit manually, mark as resolved, and continue.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Writes run sequentially</b>, so GitVista won't run two Git write commands concurrently on one repository.</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img class="only-dark" src="assets/img/ide-layout-dark.png" alt="IDE-style layout" loading="lazy" />
+        <img class="only-light" src="assets/img/ide-layout-light.png" alt="IDE-style layout (light theme)" loading="lazy" />
+        <figcaption>IDE-style layout: synchronized file tree, diffs, and history</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="feature-copy">
+        <h3>Mini Bar: expand when needed, tuck away when busy</h3>
+        <p>It is created only the first time you use it, so there's no extra process when it isn't used. Hover to expand it; snap it to the screen edge to collapse. Pull, view recent commits, make a quick commit and preview a push. Add a message to create a traceable local commit.</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Quick Commit <b>shows files and their source</b>, not a blind commit.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>When closing the window, GitVista <b>asks whether to exit or minimize to the tray</b> by default; it can remember your choice.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>When only the tray remains, <b>automatic refresh pauses</b> and data reloads when you restore the window.</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot strip">
+        <img src="assets/img/mini-bar-084.png" alt="Mini Bar" width="360" height="56" loading="lazy" />
+        <figcaption>Mini Bar: dock it at the screen edge and hover to expand</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-copy">
+        <h3>Themes, font sizes, and language to suit your preferences</h3>
+        <p>Five light themes (light / sand / sky / mint / lavender) and seven dark themes (dark / midnight / nord / forest / rose / darcula / deep). Switch between Chinese and English interfaces, choose four UI font sizes and a separate code font size, and enable code word wrap. Panel and history column widths are adjustable.</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>12 themes</b>, with syntax colors adapted to light and dark modes.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Chinese / English</b> switch in one click, with plain-language terminology.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Resizable panels and columns</b>, to make the most of narrow screens.</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img src="assets/img/appearance-084.png" alt="Appearance settings and theme selection" loading="lazy" />
+        <figcaption>Appearance settings: themes, font sizes, and diff views</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid grid-4" style="margin-top:24px">
+      <figure class="shot"><img src="assets/img/workbench-light.png" alt="Light-theme workspace" loading="lazy" /><figcaption>Light theme</figcaption></figure>
+      <figure class="shot"><img src="assets/img/history-columns-084.png" alt="History column settings" loading="lazy" /><figcaption>Configurable history columns</figcaption></figure>
+      <figure class="shot"><img src="assets/img/settings-git.png" alt="Git settings" loading="lazy" /><figcaption>Choose system Git</figcaption></figure>
+      <figure class="shot"><img src="assets/img/resizable-workbench.png" alt="Adjustable layout" loading="lazy" /><figcaption>Drag to customize the layout</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 对比 -->
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Feature comparison</span>
+      <h2>See how GitVista compares with common Git clients</h2>
+      <p>This table draws on public information and official documentation, covering only publicly verifiable capabilities. Notes explain full and partial support.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="cmp">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Feature comparison of GitVista and common Git clients</caption>
+        <thead>
+          <tr>
+            <th scope="col">Capability</th>
+            <th scope="col" class="col-us"><span class="cmp-name">GitVista <span class="badge">This app</span></span></th>
+            <th scope="col">GitHub Desktop</th>
+            <th scope="col">Sourcetree</th>
+            <th scope="col">GitKraken</th>
+            <th scope="col">Fork</th>
+            <th scope="col">TortoiseGit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Price / license</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Free · MIT open source</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Free</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Free</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Free + paid tiers</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Paid, with trial</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Free and open source</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Bundled Git, no separate setup</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Windows includes MinGit; macOS uses system Git</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Bundled Git, hidden and harder to troubleshoot</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Bundled; often requires manually selecting external Git</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Tends to use system Git</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Uses system Git / credential manager</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Requires a separate Git for Windows installation</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Unified multi-repository workspace</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Auto-discovers repositories under a parent folder, reports results per repository</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">One window per repository</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Multiple tabs / windows, no aggregated view</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Workspaces aggregate multiple repositories</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">No equivalent aggregated view</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Single-repository actions in File Explorer</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Detailed pre-push preview</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Lists outgoing commits and staged content; requires reconfirmation if they change</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Direct Push origin</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Push dialog, not a content-level preview</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Push dialog, not a content-level preview</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Push dialog, not a content-level preview</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Push dialog, not a content-level preview</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Desktop mini shortcut</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Mini Bar: quick commits, pull, push previews; collapses at the screen edge</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Interface languages / themes</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Chinese / English; 12 themes; 4 UI font sizes</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Follows system light/dark mode; few themes</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Light and dark modes; limited customization</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Multiple themes, some paid</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Light and dark themes</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Follows system theme</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Large repository pagination and memory budget</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Pagination + viewport rendering + cancellation of stale reads; published benchmarks</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">No published budget methodology</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Historically reported to lag with large repositories</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">No published budget methodology</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">No published budget methodology</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">No published budget methodology</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">No sign-up or sign-in</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">No account required; ready to use</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">GitHub sign-in required</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Some features require an Atlassian account</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Account sign-in required</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">No account required</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">No account required</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Code review / PR / issue integration</th>
+            <td class="col-us"><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Focuses on local Git operations; no hosting-platform integration</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Full GitHub PR workflow</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Deep Bitbucket / Jira integration</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Multi-platform integration is a key feature</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Quick links to hosting platforms</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Linux / macOS support</th>
+            <td class="col-us"><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">macOS supports Apple Silicon / Intel; no Linux package yet</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Win / macOS</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Windows / macOS (Linux discontinued)</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Win / macOS / Linux</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Win / macOS</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Windows Explorer integration</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Published resource-usage benchmarks</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Includes test machine specs, scenarios, sampling methods, and limitations</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">None</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Supported</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg> Partial / conditional support</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg> Not supported</span>
+    </div>
+
+    <div class="note">
+      <b>A note on this comparison.</b> GitVista's column is based on this project's source code, README and <code>docs/resource-report-0.9.8.md</code>, which can be checked individually. Other columns draw on public product websites, documentation, and common third-party comparisons, reflecting the general understanding at the time of writing. <b>Products evolve quickly; always refer to their official websites.</b> The table also identifies what GitVista is currently <b>not designed for</b> (hosting-platform PR/issue integration and a Linux distribution). It is a desktop tool focused on local Git operations, not an all-purpose platform client for everyone.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 实测报告 -->
+<section class="section sec-soft" id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Resource usage report</span>
+      <h2>Size and memory: actual measurements, not embellished “lightweight” claims</h2>
+      <p>Measured on 2026-09-27, Windows x64, comparing the installed 0.9.7 with the production build of 0.9.8 on the same machine. See the full report in <code>docs/resource-report-0.9.8.md</code>.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="v">121.09 <small>MiB</small></div>
+        <div class="k">Windows installer</div>
+        <div class="d flat">GitVista-0.9.8-Setup-x64.exe</div>
+      </div>
+      <div class="stat">
+        <div class="v">478.93 <small>MiB</small></div>
+        <div class="k">Unpacked runnable application</div>
+        <div class="d down">31.81 MiB less than 510.74 MiB in 0.9.7</div>
+      </div>
+      <div class="stat">
+        <div class="v">0.92 <small>MiB</small></div>
+        <div class="k">Application code archive app.asar</div>
+        <div class="d down">Down from 32.79 MiB</div>
+      </div>
+      <div class="stat">
+        <div class="v">276.3 <small>MiB</small></div>
+        <div class="k">Mean private memory, foreground main window</div>
+        <div class="d down">40.3 MiB lower than 0.9.7 (12.7%)</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="panel">
+        <h3>Actual foreground main window: private memory comparison</h3>
+        <p style="font-size:13.3px;color:var(--text-muted)">
+          Identical 1560 × 1000 content area, DPR 1; page visibility verified before and after every sample, with the actual Windows foreground window belonging to the test process; five samples per version.
+        </p>
+        <div class="bars" style="margin-top:22px">
+          <div class="bar-row">
+            <span class="lbl">0.9.7 private memory</span>
+            <span class="bar-track"><span class="bar old" style="width:100%"></span></span>
+            <span class="bar-val"><b>316.7</b> MiB</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">0.9.8 private memory</span>
+            <span class="bar-track"><span class="bar new" style="width:87.3%"></span></span>
+            <span class="bar-val"><b>276.3</b> MiB</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">0.9.7 working set</span>
+            <span class="bar-track"><span class="bar old" style="width:100%"></span></span>
+            <span class="bar-val"><b>497.4</b> MiB</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">0.9.8 working set</span>
+            <span class="bar-track"><span class="bar new" style="width:80.9%"></span></span>
+            <span class="bar-val"><b>402.5</b> MiB</span>
+          </div>
+        </div>
+        <p style="font-size:12.3px;color:var(--text-dim);margin-top:18px">
+          Application process count dropped from 5 to 4. Min–max range: 276.34–276.36 MiB private memory for 0.9.8.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Private memory by usage scenario (MiB)</h3>
+        <p style="font-size:13.3px;color:var(--text-muted)">Five samples averaged per scenario. Windows reported the main window as hidden/occluded during this run, so main-window figures are treated as background data only, not advertised as foreground memory usage.</p>
+        <div class="table-scroll" style="margin-top:18px;border-radius:6px">
+          <table class="cmp" style="min-width:0;font-size:12.8px">
+            <thead>
+              <tr><th scope="col">Use cases</th><th scope="col">0.9.7</th><th scope="col" class="col-us">0.9.8</th><th scope="col">Change</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Main window starts in background</th><td>216.0</td><td class="col-us">164.9</td><td style="color:var(--green)">−51.1</td></tr>
+              <tr><th scope="row">After switching history in background</th><td>217.9</td><td class="col-us">161.5</td><td style="color:var(--green)">−56.4</td></tr>
+              <tr><th scope="row">Entering Mini mode</th><td>219.0</td><td class="col-us">210.4</td><td style="color:var(--green)">−8.6</td></tr>
+              <tr><th scope="row">Hidden in tray for 70 seconds</th><td>212.3</td><td class="col-us">205.3</td><td style="color:var(--green)">−7.0</td></tr>
+              <tr><th scope="row">Restored main window back to background</th><td>287.5</td><td class="col-us">209.5</td><td style="color:var(--green)">−78.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="panel">
+        <h3>Size accounting: three separate numbers</h3>
+        <p style="font-size:13.3px;color:var(--text-muted);margin-bottom:16px">
+          Source code size, development directory size, and installed size are different measures. <code>node_modules</code>, old installation packages, and test browser directories do not all count toward the space needed to run the app.
+        </p>
+        <dl class="kv">
+          <dt>Source code and docs</dt><dd>Approx. 4.85 MiB</dd>
+          <dt>Installer</dt><dd>121.09 MiB</dd>
+          <dt>Portable package</dt><dd>120.90 MiB</dd>
+          <dt>Unpacked runnable application</dt><dd>478.93 MiB</dd>
+          <dt>Application code app.asar</dt><dd>0.92 MiB</dd>
+          <dt>Bundled MinGit</dt><dd>110.55 MiB (included in the unpacked application; do not add it twice)</dd>
+        </dl>
+        <p style="font-size:12.3px;color:var(--text-dim);margin-top:16px">
+          GitVista is based on Electron and includes a browser runtime. It requires little setup and no runtime deployment of your own, but it's not a native tool that takes only a few megabytes. We want to be clear about that.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Resource limits in place</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>No more than <b>6 Git subprocesses globally</b>, <b>2 reads per repository</b>, and up to <b>8 complete read queries running concurrently</b></span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Total read buffer budget: <b>32 MiB</b>; HTTP cache budget: <b>32 MiB</b></span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>When rebuildable caches exceed <b>128 MiB</b> in total, maintenance is scheduled for the next start; manual cleanup is available in Settings.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>After a single-repository workspace is hidden for <b>60 seconds</b>, read-only history, diffs, and source data are released, while drafts and filter positions are preserved.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Cleanup only touches files that can be verified as belonging to the app</b>; repositories, commit drafts and settings are not deleted.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="panel">
+        <h3>Tests actually performed</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>16 backend checks</b>: 100 consecutive previews, with real object counts and index bytes unchanged.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>7 cache-maintenance checks</b>: over-budget eviction, retention of settings and persistent storage, and rejection of directory junctions.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>38 installation and cleanup checks</b> in isolation, including retaining the previous artifact on download failure and preventing out-of-scope uninstallation.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>UI and data scale</b>: 100 repositories, paginated history of 10,100 commits, reconstruction of 100,001 lines of source, and at most 400 lines rendered from a 100,005-line patch in the mini window.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Window hidden</b>: release triggered after 60.314 seconds; DOM count fell from 1,734 to 384 after 70 seconds.</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>What this report does not claim</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>This is a <b>short-term, single-machine comparison</b>, running the old version first and the new version second. OS file caches, GC, GPU drivers and sampling timing can affect the numbers.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>It does not establish “zero leaks” over eight hours or multiple days, and does not claim all-day endurance testing.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>Sequential read/write paths were not directly benchmarked; the report lists only the tested scope.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>32 MiB is a read-buffer budget, <b>not a memory cap for the entire application</b>; 128 MiB is a maintenance threshold, not a hard limit at every instant.</span></li>
+        </ul>
+        <p style="font-size:12.6px;color:var(--text-dim);margin-top:18px">
+          Test machine: AMD Ryzen 7 5800H, 16 logical processors, 13.86 GiB of OS-visible memory, Windows kernel 10.0.26200; both versions use Electron 44.4.5.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 使用说明 -->
+<section class="section" id="guide">
+  <div class="wrap-narrow">
+    <div class="sec-head">
+      <span class="eyebrow">Guide</span>
+      <h2>From installation to your first commit in about three minutes</h2>
+      <p>Follow the actual workflow: install, open a repository, review changes, commit, and push.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h3>Install</h3>
+          <p><b>macOS:</b> Check your chip under About This Mac, download the correct Apple Silicon or Intel DMG, and drag GitVista into Applications. The Mac version uses system Git; run <code>git --version</code> to check it. If Git is not installed, run <code>xcode-select --install</code> and complete the system installation, or install Git using Homebrew.</p>
+          <p>Download <code>GitVista-0.9.9-Setup-x64.exe</code> installer, choose an installation directory (suggested default: <code>D:\LenovoSoftstore\GitVista</code>), and create a <b>GitVista</b> desktop shortcut. No additional configuration beyond administrator privileges is needed to launch.</p>
+          <p>The <code>GitVista-0.9.9-Windows-x64.exe</code> portable package is also available. It extracts itself on launch, so we recommend the installer for everyday use. Portable does not mean zero disk usage; it just skips installation.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h3>Open a repository or an entire workspace</h3>
+          <p>Open a folder with <code>.git</code> to enter the single-repository workspace, or a parent folder of multiple projects to enter a multi-repository workspace. You can also clone a remote repository into a chosen parent folder and open it automatically afterward. Up to 30 recent locations are saved locally.</p>
+          <p>Batch operations report success, failure, or skipped status for each repository. They are not a cross-repository transaction: if one repository fails, commits or pushes already completed in other repositories are not rolled back.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h3>Review changes before committing</h3>
+          <p>Select a file on the left, inspect its diff on the right. Checking a file selects it; it does not stage it. Batch stage, unstage, commit, or amend the last commit.</p>
+          <p>The Mini Bar's <b>Quick Commit</b> shows files and their source; enter a message to create a local commit. <b>A successful local commit does not mean it has been pushed to the remote.</b></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">4</div>
+        <div>
+          <h3>Fetch, pull, commit, and push: four different actions</h3>
+          <div class="table-scroll" style="margin-top:14px;border-radius:6px">
+            <table class="cmp" style="min-width:0;font-size:13.2px">
+              <thead><tr><th scope="col">Action</th><th scope="col">In plain language</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fetch</th><td>Check the remote for changes and update remote references</td></tr>
+                <tr><th scope="row">Pull</th><td>Integrate remote changes into the current branch; fast-forward only by default, stop on divergence</td></tr>
+                <tr><th scope="row">Commit</th><td>Create a traceable version of local changes</td></tr>
+                <tr><th scope="row">Push</th><td>Send local commits to the configured remote</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:14px">Preview before pushing: list outgoing commits and staged changes, and recheck HEAD, branch, remote, and index before executing. The toolbox also provides branches, tags, stash, merge, regular rebase, cherry-pick, revert, reset, worktrees, patches and submodules. Destructive actions require confirmation; force pushing uses <code>--force-with-lease</code>.</p>
+          <p>Resolve conflicts using ours / theirs, or edit manually, mark as resolved, and continue the current Git operation.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">5</div>
+        <div>
+          <h3>Expand when needed, tuck away when busy</h3>
+          <p>The title bar's <b>—</b> minimizes to the taskbar; the title bar's <b>×</b> asks whether to exit or hide in the system tray by default. You can remember the choice and change it later in <b>Settings → General</b>.</p>
+          <p><b>Mini Bar</b> is created only on first use; hover to expand it or snap it to the screen edge to collapse it. Automatic history refresh pauses while only the tray remains and reloads when you restore the window. GitVista blocks direct exit while a Git write or settings save is still in progress, to avoid accidentally closing the app mid-operation.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">6</div>
+        <div>
+          <h3>Build from source (optional)</h3>
+          <p>Windows or macOS, Node.js 22.12+. On Mac, install dependencies and run <code>npm run package:mac</code>; artifacts are in <code>release/macos-VERSION-BUILD_ID/</code>. The local installation and cleanup commands below are Windows-only.</p>
+          <pre class="code"><span class="c"># Get the source and install dependencies</span>
+git clone https://github.com/sssjack/gitvista.git
+<span class="p">cd</span> gitvista
+npm ci
+
+<span class="c"># Development mode (listens only on 127.0.0.1:5179)</span>
+npm run dev
+
+<span class="c"># Build the Windows x64 installer and portable package in release/</span>
+npm run package
+
+<span class="c"># Build only the unpacked runnable directory</span>
+npm run package:dir</pre>
+          <div class="copy-row">
+            <button class="copy-btn" data-copy="git clone https://github.com/sssjack/gitvista.git&#10;cd gitvista&#10;npm ci&#10;npm run package">Copy commands</button>
+          </div>
+          <p style="margin-top:14px">Packaging fetches and verifies MinGit 2.47.1. An existing usable version is reused; a download or build failure does not replace the last successful build. Release packages include only the application build and runtime files, not the entire development <code>node_modules</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:36px">
+      <div class="panel">
+        <h3>A few workflow tips</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Filters apply to the full history</b>, not just the current page.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Drag dividers</b> to resize panels and columns for narrow screens.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>A <b>disconnected parent node</b> on the graph is outside the current result set, not a missing commit.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Settings → General → Storage &amp; performance</b> shows current process memory and cache usage and allows manual cleanup.</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Limitations</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>Not an IDE or full-featured code editor; complete historical source is primarily for reading.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>Text reads are subject to a <b>4 MiB per-file limit</b>; large diffs are truncated with a notice. Pagination does not remove safety limits.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>Bundled MinGit does not include the full environment such as Git Bash or Perl extensions; choose system Git in Settings for special hooks.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>Binary or invalid UTF-8 files are not saved as ordinary text. Missing Git objects trigger errors rather than automatically resetting your repository.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <figure class="shot"><img src="assets/img/clone-repository-084.png" alt="Clone repository" loading="lazy" /><figcaption>Clone repository: choose a parent folder, then open automatically after cloning</figcaption></figure>
+      <figure class="shot"><img src="assets/img/folder-tree.png" alt="File tree and history" loading="lazy" /><figcaption>Synchronized file tree and history</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 下载 -->
+<section class="section sec-soft" id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Download</span>
+      <h2>Install it, open a repository, and see whether it works for you</h2>
+      <p>Version 0.9.9 · Windows x64 / macOS 13+ · No account required.</p>
+    </div>
+
+    <div class="dl-grid">
+      <div class="dl-main">
+        <h3>GitVista 0.9.9 for Windows / macOS</h3>
+        <p>We recommend the installer on Windows. On Mac, select the DMG for your chip, open it, and drag GitVista to Applications.</p>
+        <div class="dl-actions">
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe">
+            <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg></span>
+            <span class="body">
+              <span class="nm">Installer (recommended)</span>
+              <span class="mt">GitVista-0.9.9-Setup-x64.exe · 121.11 MiB</span>
+            </span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Windows-x64.exe">
+            <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 9v6m-3-3 3 3 3-3"/></svg></span>
+            <span class="body">
+              <span class="nm">Portable package</span>
+              <span class="mt">GitVista-0.9.9-Windows-x64.exe · 120.91 MiB</span>
+            </span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg">
+            <span class="mi" aria-hidden="true">↓</span>
+            <span class="body"><span class="nm">Mac · Apple Silicon (M-series)</span><span class="mt">GitVista-0.9.9-macOS-arm64.dmg · 122.09 MiB · macOS 13+</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg">
+            <span class="mi" aria-hidden="true">↓</span>
+            <span class="body"><span class="nm">Mac · Intel</span><span class="mt">GitVista-0.9.9-macOS-x64.dmg · 127.35 MiB · macOS 13+</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/latest">
+            <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h7l2 2h5v13z"/></svg></span>
+            <span class="body">
+              <span class="nm">All versions and checksums</span>
+              <span class="mt">github.com/sssjack/gitvista/releases</span>
+            </span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+        <p style="font-size:12.4px;color:var(--text-dim);margin-top:20px">
+          Windows may warn of an unknown publisher on first run because the executable is unsigned. Verify the download source and package checksum before deciding whether to run it.
+        </p>
+        <p style="font-size:12.4px;color:var(--text-dim);margin-top:16px">Mac packages use ad-hoc signing and have neither Apple Developer ID signing nor notarization. The first launch may be blocked; verify the download source and package checksum, and consult <a href="https://support.apple.com/zh-cn/102445">Apple’s guidance</a>. ZIP packages and checksums are available in Releases.</p>
+      </div>
+
+      <div class="dl-side">
+        <div class="panel">
+          <h4>System requirements</h4>
+          <ul>
+            <li>Windows 10 / 11, x64</li>
+            <li>Disk: approximately 479 MiB installed (includes bundled MinGit)</li>
+            <li>Memory: mean private memory of approximately 276 MiB in the measured foreground main-window test</li>
+            <li>Windows includes Git; Mac requires Command Line Tools or Git via Homebrew</li>
+            <li>macOS 13+, Apple Silicon (M-series) or Intel</li>
+            <li>Neither platform requires Node.js; size and memory measurements above are for Windows only</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>What to know before installing</h4>
+          <ul>
+            <li>Code reading and analysis in local workspaces happen on your machine. Experimental SSH workspaces run Git on the connected server. Synchronization uses each repository's existing remotes and authentication.</li>
+            <li>HTTPS tokens / passwords are retained only in application memory for the current session. SSH and credential helpers use system configuration.</li>
+            <li>Distributed under the MIT license: use, modify, and distribute freely. Third-party dependencies retain their own licenses.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>Source code</h4>
+          <p style="margin-bottom:12px">Build it yourself or explore the source:</p>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista" style="padding:11px 13px">
+            <span class="mi" style="width:28px;height:28px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+            <span class="body"><span class="nm">sssjack/gitvista</span><span class="mt">GitHub repository</span></span>
+            <span class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ 页脚 -->
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px">
+        <img src="assets/icon.png" alt="" width="20" height="20" style="border-radius:6px" />
+        <b style="color:var(--text);font-size:13.5px">GitVista</b>
+        <span>0.9.9</span>
+      </div>
+      <div>Review every change, commit with confidence. · Desktop Git workspace for Windows and macOS</div>
+    </div>
+    <nav class="foot-links">
+      <a href="#why">Benefits</a>
+      <a href="#scenes">Use cases</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#report">Benchmarks</a>
+      <a href="#guide">Guide</a>
+      <a href="https://github.com/sssjack/gitvista">GitHub</a>
+      <a href="https://github.com/sssjack/gitvista/blob/main/LICENSE">MIT license</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:22px;font-size:12px;color:var(--text-dim)">
+    Size and memory figures in the resource comparison come from the short-term, single-machine 0.9.8 benchmark; the download section lists actual 0.9.9 package sizes. Results vary with repository size and usage. Screenshots use demo data.
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // 让导航链接平滑滚动并处理无 JS 时的降级
+  if ('scrollBehavior' in document.documentElement.style) {
+    document.documentElement.style.scrollBehavior = 'smooth';
+  }
+
+  // 明亮 / 深色主题切换
+  (function () {
+    var KEY = 'gitvista-site-theme';
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    if (!btn) return;
+
+    function current() {
+      return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+    function syncLabel(theme) {
+      // 读屏用户听到的是"切到另一种主题"的动作，而不是当前状态
+      btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+      btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    function apply(theme) {
+      if (theme === 'light') root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+      syncLabel(theme);
+    }
+
+    apply(current());
+
+    btn.addEventListener('click', function () {
+      var next = current() === 'light' ? 'dark' : 'light';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) { /* 忽略隐私模式写入失败 */ }
+    });
+  })();
+
+  // 截图点击放大：缩略图看不清界面细节，点开看整图。
+  // 图片本身照常渲染，脚本只负责加上交互，禁用 JS 时页面不受影响。
+  (function () {
+    var shots = [];          // 当前主题下可放大的截图，按页面上出现的顺序
+    var index = 0;
+    var lastFocus = null;    // 关闭后把焦点还给触发的那张图
+
+    function figures() {
+      return [].slice.call(document.querySelectorAll('figure.shot'));
+    }
+
+    // 每个 figure 只取当前主题下真正可见的那张图：
+    // 深浅配色的双版本靠 CSS display 切换，不能把两张都算进列表。
+    function pickImage(fig) {
+      var imgs = [].slice.call(fig.querySelectorAll('img'));
+      var i, im;
+      for (i = 0; i < imgs.length; i++) {
+        im = imgs[i];
+        if (im.getAttribute('aria-hidden') === 'true') continue;
+        if (window.getComputedStyle(im).display === 'none') continue;
+        return im;
+      }
+      return null;
+    }
+
+    // 迷你横条是 360×56 的长条，放大没有意义，直接跳过
+    function tooSmall(im) {
+      var w = parseInt(im.getAttribute('width'), 10) || 0;
+      var h = parseInt(im.getAttribute('height'), 10) || 0;
+      return (w && w < 120) || (h && h < 120);
+    }
+
+    function collect() {
+      shots = [];
+      figures().forEach(function (fig) {
+        var im = pickImage(fig);
+        if (!im || !im.getAttribute('src')) return;
+        if (tooSmall(im)) return;
+        if (!im.getAttribute('alt')) return;      // 纯装饰图不参与
+        var cap = fig.querySelector('figcaption');
+        shots.push({
+          img: im,
+          src: im.getAttribute('src'),
+          title: im.getAttribute('alt'),
+          caption: cap ? cap.textContent.trim() : ''
+        });
+        fig.classList.add('js-zoomable');
+        im.setAttribute('tabindex', '0');
+      });
+    }
+
+    collect();
+    if (!shots.length) return;
+
+    var box = document.createElement('div');
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Screenshot viewer');
+    box.hidden = true;
+    box.innerHTML = [
+      '<div class="lb-bar">',
+      '  <span class="lb-count"></span>',
+      '  <span class="lb-title"></span>',
+      '  <span class="lb-spacer"></span>',
+      '  <button class="lb-btn lb-zoom" type="button"></button>',
+      '  <button class="lb-btn lb-close" type="button" aria-label="Close screenshot viewer" title="Close (Esc)">',
+      '    <svg class="lb-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+      '  </button>',
+      '</div>',
+      '<div class="lb-stage">',
+      '  <button class="lb-btn lb-nav lb-prev" type="button" aria-label="Previous screenshot" title="Previous (←)">',
+      '    <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+      '  </button>',
+      '  <img class="lb-img" alt="" />',
+      '  <button class="lb-btn lb-nav lb-next" type="button" aria-label="Next screenshot" title="Next (→)">',
+      '    <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+      '  </button>',
+      '</div>',
+      '<p class="lb-cap"></p>'
+    ].join('');
+    document.body.appendChild(box);
+
+    var stage = box.querySelector('.lb-stage');
+    var bigImg = box.querySelector('.lb-img');
+    var titleEl = box.querySelector('.lb-title');
+    var countEl = box.querySelector('.lb-count');
+    var capEl = box.querySelector('.lb-cap');
+    var zoomBtn = box.querySelector('.lb-zoom');
+    var closeBtn = box.querySelector('.lb-close');
+    var prevBtn = box.querySelector('.lb-prev');
+    var nextBtn = box.querySelector('.lb-next');
+
+    function isActual() { return box.classList.contains('is-actual'); }
+
+    function setZoom(actual) {
+      box.classList.toggle('is-actual', actual);
+      zoomBtn.textContent = actual ? 'Fit to screen' : '1:1';
+      zoomBtn.setAttribute('aria-label', actual ? 'Fit to screen' : 'View original pixel size');
+      zoomBtn.setAttribute('title', actual ? 'Fit to screen' : 'Original pixels 1:1');
+      if (!actual) stage.scrollTop = 0, stage.scrollLeft = 0;
+    }
+
+    function render() {
+      var s = shots[index];
+      bigImg.setAttribute('src', s.src);
+      bigImg.setAttribute('alt', s.title);
+      titleEl.textContent = s.title;
+      capEl.textContent = s.caption;
+      countEl.textContent = (index + 1) + ' / ' + shots.length;
+      setZoom(false);
+      var single = shots.length < 2;
+      prevBtn.disabled = nextBtn.disabled = single;
+      prevBtn.hidden = nextBtn.hidden = single;
+    }
+
+    function open(i, trigger) {
+      lastFocus = trigger || document.activeElement;
+      index = (i + shots.length) % shots.length;
+      render();
+      box.hidden = false;
+      // 下一帧再加 is-open，否则 opacity 过渡不会触发
+      requestAnimationFrame(function () { box.classList.add('is-open'); });
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function move(step) {
+      index = (index + step + shots.length) % shots.length;
+      render();
+    }
+
+    function close() {
+      box.classList.remove('is-open');
+      box.hidden = true;
+      document.body.style.overflow = '';
+      // 焦点归还给触发的图片，键盘用户不会掉到页面顶部
+      if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+      lastFocus = null;
+    }
+
+    function openFrom(im) {
+      var target = -1;
+      var i;
+      // 主题切换后重建过列表，这里用当前 DOM 的图片重新定位
+      collect();
+      for (i = 0; i < shots.length; i++) {
+        if (shots[i].img === im) { target = i; break; }
+      }
+      if (target < 0) return;
+      open(target, im);
+    }
+
+    // js-zoomable 挂在 figure 上（角标需要它做定位），
+    // 所以从被点的图片往上找所属 figure，而不是看图片自己的类名。
+    function zoomableFigure(el) {
+      if (!el || el.nodeName !== 'IMG') return null;
+      var fig = el.closest ? el.closest('figure.shot.js-zoomable') : null;
+      if (!fig) return null;
+      // 只认列表里当前可见的那张；双版本的另一张此时是 display:none
+      return pickImage(fig) === el ? fig : null;
+    }
+
+    document.addEventListener('click', function (e) {
+      var fig = zoomableFigure(e.target);
+      if (fig) openFrom(pickImage(fig));
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (zoomableFigure(t) && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openFrom(t);
+        return;
+      }
+      if (box.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', function () { move(-1); });
+    nextBtn.addEventListener('click', function () { move(1); });
+    zoomBtn.addEventListener('click', function () { setZoom(!isActual()); });
+    // 点图片以外的舞台区域关闭，点图片本身不关（1:1 模式下要看细节）
+    stage.addEventListener('click', function (e) {
+      if (e.target === stage) close();
+    });
+
+    // 主题切换会换掉 .only-dark / .only-light 两张图，列表要跟着重建。
+    // 正在看图时干脆关掉：图源换掉再原地保留位置，视觉上是突兀的。
+    new MutationObserver(function () {
+      if (!box.hidden) close();
+      collect();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+})();
+</script>
+
+</body>
+</html>
