@@ -39,7 +39,7 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
       <img src="assets/icon.png" alt="GitVista 图标" />
-      GitVista <small>0.9.8</small>
+      GitVista <small>0.9.9</small>
     </a>
     <nav class="nav-links">
       <a href="#why">优势</a>
@@ -63,9 +63,9 @@
       下载
     </summary><div class="download-options">
   <p class="download-options-label">选择你的电脑版本</p>
-  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 安装版</small></a>
-  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M 系列芯片 · macOS 13+</small></a>
-  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel 芯片 · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 安装版</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M 系列芯片 · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel 芯片 · macOS 13+</small></a>
   <a class="download-all" href="#download">全部下载与安装说明 →</a>
 </div></details>
   </div>
@@ -88,9 +88,9 @@
           下载 Windows / Mac 版
         </summary><div class="download-options">
   <p class="download-options-label">选择你的电脑版本</p>
-  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 安装版</small></a>
-  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M 系列芯片 · macOS 13+</small></a>
-  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel 芯片 · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 安装版</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M 系列芯片 · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel 芯片 · macOS 13+</small></a>
   <a class="download-all" href="#download">全部下载与安装说明 →</a>
 </div></details>
         <a class="btn btn-ghost" href="#compare">
@@ -247,7 +247,7 @@
 
     <div class="feature-row" id="remote-ssh">
       <div class="feature-copy">
-        <span class="eyebrow">实验性 · 源码功能分支</span>
+        <span class="eyebrow">0.9.9 · 实验性</span>
         <h3>远程开发，也能用独立 Git 工作台</h3>
         <p>如果 Windows 上只有 IDE，而真正的源码与 Git 工作区在 Linux 服务器上，GitVista 的 SSH 远程工作区可以直接连接服务器，在原仓库执行 Git 命令，不必重复克隆或映射文件系统。</p>
         <ul class="feature-list">
@@ -256,7 +256,7 @@
           <li><span><b>远端 Git 命令</b> · 获取、仅快进拉取、普通推送、分支、合并、变基、拣选、重置及冲突处理</span></li>
           <li><span><b>安全连接</b> · 严格校验服务器指纹，提交与推送检查待操作的版本，不保存密码</span></li>
         </ul>
-        <p>当前为实验性源码功能，需使用系统 OpenSSH 和密钥认证；不代表当前下载的 0.9.8 安装包已经包含此功能。<a href="https://github.com/sssjack/gitvista/blob/feature/ssh-remote-workspaces/docs/remote-ssh-workspace.md">查看使用说明</a>。</p>
+        <p>0.9.9 新增的实验性功能，需使用系统 OpenSSH 和密钥认证。原有本地仓库工作台保持独立。Windows 及 macOS 安装包现已发布，完整真实远程服务器场景仍需试用验证。<a href="https://github.com/sssjack/gitvista/blob/main/docs/remote-ssh-workspace.md">查看使用说明</a>。</p>
       </div>
       <figure class="shot feature-shot ssh-feature-diagram">
         <div class="ssh-diagram">
@@ -662,8 +662,8 @@
         <div>
           <h3>安装</h3>
           <p><b>macOS：</b>在「关于本机」查看芯片，下载对应的 Apple Silicon / Intel DMG，将 GitVista 拖入「应用程序」。Mac 版使用本机 Git；运行 <code>git --version</code> 检查，未安装时执行 <code>xcode-select --install</code> 并完成系统安装，或使用 Homebrew 安装 Git。</p>
-          <p>下载 <code>GitVista-0.9.8-Setup-x64.exe</code> 安装器，可以自选安装目录，默认建议 <code>D:\LenovoSoftstore\GitVista</code>，并创建桌面 <b>GitVista</b> 快捷方式。启动不需要管理员权限之外的额外配置。</p>
-          <p>也提供 <code>GitVista-0.9.8-Windows-x64.exe</code> 便携包。便携包启动时需要解压，日常频繁使用更推荐安装版 —— 便携不是「零磁盘占用」的魔法，它只是少了一步安装。</p>
+          <p>下载 <code>GitVista-0.9.9-Setup-x64.exe</code> 安装器，可以自选安装目录，默认建议 <code>D:\LenovoSoftstore\GitVista</code>，并创建桌面 <b>GitVista</b> 快捷方式。启动不需要管理员权限之外的额外配置。</p>
+          <p>也提供 <code>GitVista-0.9.9-Windows-x64.exe</code> 便携包。便携包启动时需要解压，日常频繁使用更推荐安装版 —— 便携不是「零磁盘占用」的魔法，它只是少了一步安装。</p>
         </div>
       </div>
 
@@ -774,38 +774,38 @@ npm run package:dir</pre>
     <div class="sec-head">
       <span class="eyebrow">下载</span>
       <h2>装上，打开一个仓库，就知道值不值</h2>
-      <p>版本 0.9.8 · Windows x64 / macOS 13+ · 无需注册账号。</p>
+      <p>版本 0.9.9 · Windows x64 / macOS 13+ · 无需注册账号。</p>
     </div>
 
     <div class="dl-grid">
       <div class="dl-main">
-        <h3>GitVista 0.9.8 for Windows / macOS</h3>
+        <h3>GitVista 0.9.9 for Windows / macOS</h3>
         <p>Windows 推荐安装版；Mac 请按芯片选择 DMG，打开后将 GitVista 拖入「应用程序」。</p>
         <div class="dl-actions">
-          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-Setup-x64.exe">
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe">
             <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg></span>
             <span class="body">
               <span class="nm">安装版（推荐）</span>
-              <span class="mt">GitVista-0.9.8-Setup-x64.exe · 121.09 MiB</span>
+              <span class="mt">GitVista-0.9.9-Setup-x64.exe · 121.11 MiB</span>
             </span>
             <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-Windows-x64.exe">
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Windows-x64.exe">
             <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 9v6m-3-3 3 3 3-3"/></svg></span>
             <span class="body">
               <span class="nm">便携版</span>
-              <span class="mt">GitVista-0.9.8-Windows-x64.exe · 120.90 MiB</span>
+              <span class="mt">GitVista-0.9.9-Windows-x64.exe · 120.91 MiB</span>
             </span>
             <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-arm64.dmg">
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg">
             <span class="mi" aria-hidden="true">↓</span>
-            <span class="body"><span class="nm">Mac · Apple Silicon（M 系列）</span><span class="mt">GitVista-0.9.8-macOS-arm64.dmg · 122.07 MiB · macOS 13+</span></span>
+            <span class="body"><span class="nm">Mac · Apple Silicon（M 系列）</span><span class="mt">GitVista-0.9.9-macOS-arm64.dmg · 122.09 MiB · macOS 13+</span></span>
             <span class="go" aria-hidden="true">→</span>
           </a>
-          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-x64.dmg">
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg">
             <span class="mi" aria-hidden="true">↓</span>
-            <span class="body"><span class="nm">Mac · Intel</span><span class="mt">GitVista-0.9.8-macOS-x64.dmg · 127.31 MiB · macOS 13+</span></span>
+            <span class="body"><span class="nm">Mac · Intel</span><span class="mt">GitVista-0.9.9-macOS-x64.dmg · 127.35 MiB · macOS 13+</span></span>
             <span class="go" aria-hidden="true">→</span>
           </a>
           <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/latest">
@@ -866,7 +866,7 @@ npm run package:dir</pre>
       <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px">
         <img src="assets/icon.png" alt="" width="20" height="20" style="border-radius:6px" />
         <b style="color:var(--text);font-size:13.5px">GitVista</b>
-        <span>0.9.8</span>
+        <span>0.9.9</span>
       </div>
       <div>看清每一次变更，再放心按下提交。 · Windows / macOS Git 桌面工作台</div>
     </div>
@@ -882,7 +882,7 @@ npm run package:dir</pre>
     </nav>
   </div>
   <div class="wrap" style="margin-top:22px;font-size:12px;color:var(--text-dim)">
-    页面中的体积与内存数据来自本机 0.9.8 短时实测报告，仓库大小与使用方式都会影响结果。界面截图使用演示数据。
+    资源占用对比中的体积与内存数据来自本机 0.9.8 短时实测报告；下载区显示 0.9.9 实际包大小，仓库大小与使用方式都会影响结果。界面截图使用演示数据。
   </div>
 </footer>
 
