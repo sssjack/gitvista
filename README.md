@@ -2,6 +2,8 @@
 
 # GitVista
 
+**简体中文** · [English](README.en.md) · [日本語](README.ja.md)
+
 **看清每一次变更，再放心按下提交。**
 
 一个面向 Windows 和 macOS 的 Git 桌面工作台。看修改、查历史、管多个仓库，忙的时候还能缩成桌面上的一小条。

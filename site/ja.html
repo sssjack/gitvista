@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark light" />
+<title>GitVista：変更をひとつずつ確認し、安心してコミット | Windows / macOS 向け Git デスクトップツール</title>
+<meta name="description" content="GitVista は Windows と macOS 向けの Git デスクトップツールです。Windows 版には MinGit を同梱し、macOS 版はシステムの Git を使用します。複数リポジトリの統合ワークスペース、プッシュ前の詳細プレビュー、ミニバーでのクイックコミット、12 種類のテーマ、中国語・英語の UI に対応。リソース使用量の実測レポートと詳しい利用ガイドも公開しています。" />
+<meta name="keywords" content="GitVista,Git クライアント,Git GUI,Windows Git ツール,複数リポジトリ管理,MinGit,コミットプレビュー,Git 可視化" />
+<meta name="author" content="GitVista" />
+<link rel="canonical" href="https://sssjack.github.io/gitvista/ja.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://sssjack.github.io/gitvista/" />
+<link rel="alternate" hreflang="en" href="https://sssjack.github.io/gitvista/en.html" />
+<link rel="alternate" hreflang="ja" href="https://sssjack.github.io/gitvista/ja.html" />
+<link rel="alternate" hreflang="x-default" href="https://sssjack.github.io/gitvista/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="GitVista：変更をひとつずつ確認し、安心してコミット" />
+<meta property="og:description" content="Windows と macOS 向けの Git デスクトップツール。Windows 版は Git を同梱。複数リポジトリのワークスペース、プッシュ前のプレビュー、クイックコミット用ミニバー、12 種類のテーマ、中国語・英語の UI に対応。" />
+<meta property="og:url" content="https://sssjack.github.io/gitvista/ja.html" />
+<meta property="og:image" content="https://sssjack.github.io/gitvista/assets/img/workbench-084.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/download-menu.css" />
+<link rel="stylesheet" href="assets/language.css" />
+<script src="assets/language.js" defer></script>
+<script src="assets/download-menu.js" defer></script>
+<script>
+// 在首屏绘制前套用主题，避免刷新时闪一下另一种配色。
+// 默认深色；用户点过切换按钮后以 localStorage 为准。
+(function () {
+  try {
+    var saved = localStorage.getItem('gitvista-site-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) { /* 隐私模式下 localStorage 不可用，保持默认深色 */ }
+})();
+</script>
+</head>
+<body>
+
+<!-- ============================================================ 导航 -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="GitVista アイコン" />
+      GitVista <small>0.9.9</small>
+    </a>
+    <nav class="nav-links">
+      <a href="#why">特長</a>
+      <a href="#scenes">活用例</a>
+      <a href="#features">機能</a>
+      <a href="#compare">比較</a>
+      <a href="#report">実測レポート</a>
+      <a href="#guide">利用ガイド</a>
+    </nav>
+    <details class="language-picker">
+      <summary aria-label="言語を選択" title="言語を選択"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></svg><span>日本語</span></summary>
+      <nav aria-label="言語を選択" class="language-options"><a href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="en.html" lang="en" hreflang="en">English</a><a href="ja.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+    </details>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="ライトテーマとダークテーマを切り替える" title="ライトテーマとダークテーマを切り替える">
+      <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
+      </svg>
+      <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" />
+      </svg>
+    </button>
+    <details class="download-picker"><summary class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+      ダウンロード
+    </summary><div class="download-options">
+  <p class="download-options-label">お使いの環境を選択</p>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 インストーラー</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M シリーズチップ · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel チップ · macOS 13+</small></a>
+  <a class="download-all" href="#download">すべてのダウンロードとインストール手順 →</a>
+</div></details>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================================================ Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1>変更をひとつずつ確認し、<br />そのうえで<em>安心して</em>コミット。</h1>
+      <p class="hero-sub">
+        複数のプロジェクトに変更を加え、いくつもターミナルを開いているうちに、どれをプッシュしたのか分からなくなったことはありませんか。GitVista は、細かな作業が多く、頻繁に画面を切り替える日常のための Windows・macOS 向け Git デスクトップツールです。
+      </p>
+      <div class="hero-actions">
+        <details class="download-picker"><summary class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+          Windows / Mac 版をダウンロード
+        </summary><div class="download-options">
+  <p class="download-options-label">お使いの環境を選択</p>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe"><strong>Windows</strong><small>Windows 10 / 11 · x64 インストーラー</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg"><strong>Mac · Apple Silicon</strong><small>M シリーズチップ · macOS 13+</small></a>
+  <a href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg"><strong>Mac · Intel</strong><small>Intel チップ · macOS 13+</small></a>
+  <a class="download-all" href="#download">すべてのダウンロードとインストール手順 →</a>
+</div></details>
+        <a class="btn btn-ghost" href="#compare">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          他のクライアントと比較
+        </a>
+      </div>
+      <p class="hero-note">Windows x64 · macOS Apple Silicon / Intel · アカウント登録不要 · 中国語・英語 UI</p>
+
+      <div class="hero-stats">
+        <span class="chip"><i class="dot"></i><b>複数リポジトリ</b> 統合ワークスペース</span>
+        <span class="chip"><i class="dot g"></i><b>プレビューして</b> からプッシュ</span>
+        <span class="chip"><i class="dot"></i><b>12</b> 種類のテーマ</span>
+        <span class="chip"><i class="dot y"></i><b>4</b> 段階の UI フォントサイズ</span>
+        <span class="chip"><i class="dot g"></i><b>100%</b> デスクトップクライアント</span>
+      </div>
+    </div>
+
+    <figure class="shot hero-shot">
+      <img src="assets/img/workbench-084.png" alt="GitVista のワークベンチ：左にローカルの変更、右に並列の差分、下にコミット履歴" width="1560" height="1000" />
+      <figcaption>ワークベンチ：ローカルの変更・並列の差分・コミット履歴を 1 画面に表示。スクリーンショットはデモデータです。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 优势 -->
+<section class="section sec-soft" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">GitVista を選ぶ理由</span>
+      <h2>単なる Git クライアントではなく、頻繁な画面切り替えをひとつのウィンドウに</h2>
+      <p>GitVista が多くのクライアントと異なる主なポイントです。どれもインストール版で確認できます。</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.6l1.7 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>親フォルダーを開くだけで、ひとつのワークスペースに</h3>
+        <p>配下のリポジトリを自動検出し、状態と履歴をまとめて確認できます。一括プルやプレビュー後のプッシュが可能。どのリポジトリが成功し、どこで失敗したのかを個別に表示するため、記憶に頼る必要はありません。</p>
+        <span class="tag">Workspace</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>今回コミットする変更を、事前に確認</h3>
+        <p>作業ツリーとステージング領域を分けて表示し、ファイルの選択や差分の個別確認が可能です。プレビュー後に内容が変わった場合は再確認を求めるため、確認した内容とは異なる変更を送信する事態を防げます。</p>
+        <span class="tag">Push Preview</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.4 6.6h4a3 3 0 0 1 3 3v1M8.4 17.4h4a3 3 0 0 0 3-3v-1"/></svg></div>
+        <h3>履歴の確認に複数のウィンドウは不要</h3>
+        <p>コミットグラフ、ファイルツリー、変更内容、過去の完全なソースコードを連動して表示します。あるファイルが現在の状態になるまでの経緯を、履歴から直接たどれます。</p>
+        <span class="tag">Interactive Graph</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.6"/><path d="M6 12h12M6 16h12M6 20h8"/></svg></div>
+        <h3>広いメイン画面と、コンパクトな操作窓口</h3>
+        <p>ミニバーではプル、直近のコミット確認、クイックコミット、プッシュ前のプレビューが可能です。画面端に吸着させて折りたためるので、すぐ使える状態のままデスクトップを広く保てます。</p>
+        <span class="tag">Mini Bar</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Git を事前に設定する手間を省略</h3>
+        <p>Windows 版には MinGit 2.47.1 を同梱。システムの PATH に依存せず、ローカルリポジトリを開くだけで使えます。特別な設定が必要な場合は、設定画面からシステムのフル版 Git を指定することもできます。</p>
+        <span class="tag">Bundled Git</span>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M13.5 2.5A9 9 0 0 1 21.5 10.5h-8z"/></svg></div>
+        <h3>リソース使用量に上限を設け、数値も確認可能</h3>
+        <p>履歴はページ単位で取得し、ログとグラフは表示範囲のみ描画します。大きなファイルは分割して解析し、不要になったクエリはキャンセル。トレイに収納中は自動更新を停止します。設定画面でメモリとキャッシュを確認し、再生成可能なデータを削除できます。</p>
+        <span class="tag">Budgeted</span>
+      </article>
+
+      <article class="card wide">
+        <div class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h7l2 2h5v3"/><path d="M8 20l3-8 3 4 2-3 2 4"/></svg></div>
+        <h3>見やすさと使い方に合わせてカスタマイズ</h3>
+        <p>ライトテーマ 5 種類、ダークテーマ 7 種類。中国語と英語の切り替え、4 段階の UI フォントサイズと独立したコードの文字サイズ、自動折り返し、統合／並列差分ビューに対応。パネル幅も履歴の列幅もドラッグで調整できます。</p>
+        <span class="tag">12 Themes · i18n · Resizable</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 场景 -->
+<section class="section" id="scenes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">活用シーン</span>
+      <h2>4 つの具体的な場面で、どの作業を省けるか</h2>
+      <p>抽象的な機能一覧ではなく、日々実際に行う操作から紹介します。</p>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">01</div>
+      <div>
+        <h3>複数のリポジトリを同時に保守するバックエンド／フルスタック開発者</h3>
+        <p>プロジェクトをまとめた親ディレクトリを開くと、配下のリポジトリを自動検出し、現在のブランチ、リモートより先行・遅延しているコミット数、未コミットの変更を一覧に表示します。朝は一括プル、作業終了前にはプレビューしてからまとめてプッシュできます。</p>
+        <p class="pain"><b>これまでは：</b>リポジトリごとにターミナルを開いたり、クライアントのタブをいくつも開いたりして、未プッシュのものをひとつずつ確認する必要がありました。</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">02</div>
+      <div>
+        <h3>コミット前に変更内容をもう一度確かめたい方</h3>
+        <p>作業ツリーとステージング領域は別々に表示されます。チェックボックスはファイルの選択用で、ステージングは別操作です。ファイルを開いて並列差分を確認し、各変更を含めるか判断できます。プッシュ前にも、対象コミット・ファイル・リモートのプレビューを確認できます。</p>
+        <p class="pain"><b>これまでは：</b><code>git add .</code> で一時的なデバッグ用ファイルを含めてしまったり、プッシュ後にブランチの間違いに気づいたりすることがありました。</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">03</div>
+      <div>
+        <h3>大きなウィンドウを開かず、さっと作業を記録したいとき</h3>
+        <p>ミニバーを画面端に配置すると、普段は細いバーのまま、マウスを合わせると展開します。コードを書きながら呼び出し、メッセージを入力してローカルコミットを作成できます。プッシュが必要なときだけプレビューを確認し、使い終えたら折りたためます。</p>
+        <p class="pain"><b>これまでは：</b>誤字をひとつ直すコミットのために、クライアントへ切り替え、読み込みを待ち、コミットしてからまた元の画面に戻っていました。</p>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="scene-num">04</div>
+      <div>
+        <h3>Git を使い始めた方、環境設定を簡単に済ませたい Windows ユーザー</h3>
+        <p>インストーラーに MinGit が同梱されているため、インストール後にリポジトリを開くだけで使えます。Git for Windows の事前インストールや PATH の設定、ターミナルの文字コード調整は不要です。各操作には分かりやすい説明を付けています。Fetch は「リモートの変更を確認」、Pull は「リモートの変更を取り込む」操作です。</p>
+        <p class="pain"><b>これまでは：</b>クライアントをインストールしても「git 実行ファイルが見つかりません」と表示され、最初の操作でつまずくことがありました。</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:46px">
+      <figure class="shot">
+        <img src="assets/img/workspace-workbench-091.png" alt="複数リポジトリのワークスペース概要" loading="lazy" />
+        <figcaption>複数リポジトリのワークスペース：状態と結果をリポジトリごとに表示</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/push-preview.png" alt="プッシュ前のプレビューパネル" loading="lazy" />
+        <figcaption>プッシュプレビュー：実行前にコミット、ファイル、プッシュ先を再確認</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 功能 -->
+<section class="section sec-soft" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">機能の詳細</span>
+      <h2>不確かな作業を、ひと目で確認できる画面に</h2>
+      <p>実際の UI に備わっている機能を、スクリーンショットで紹介します。</p>
+    </div>
+
+    <div class="feature-row" id="remote-ssh">
+      <div class="feature-copy">
+        <span class="eyebrow">0.9.9 · 試験的機能</span>
+        <h3>リモート開発でも、独立した Git ワークベンチを</h3>
+        <p>Windows 上では IDE のみを使用し、ソースコードと Git 作業ツリーは Linux サーバーにある場合、GitVista の SSH リモートワークスペースでサーバーへ直接接続できます。既存リポジトリで Git コマンドを実行するため、再クローンやファイルシステムのマウントは不要です。</p>
+        <ul class="feature-list">
+          <li><span><b>既存のプロジェクトに直接接続</b>  · ホスト、ポート、ユーザー名、リモートディレクトリ、または SSH config の Host エイリアス。システムの鍵と SSH agent に対応</span></li>
+          <li><span><b>GUI で管理</b>  · 状態、ブランチグラフ、履歴、並列差分、ステージング、コミットの確認と操作。複数のリモートプロジェクトを管理</span></li>
+          <li><span><b>リモート側での Git コマンド</b>  · Fetch、fast-forward のみの Pull、通常の Push、ブランチ、Merge、Rebase、Cherry-pick、Reset、競合解決</span></li>
+          <li><span><b>安全な接続</b>  · サーバーのフィンガープリントを厳密に検証。コミット・プッシュ前に対象バージョンを確認し、パスワードは保存しません</span></li>
+        </ul>
+        <p>0.9.9 で追加された試験的機能です。システムの OpenSSH と鍵認証が必要で、既存のローカルワークベンチとは独立しています。Windows 版・macOS 版のパッケージを公開済みですが、実際のリモートサーバーを使用した一連の操作は今後の試用による検証が必要です。<a href="https://github.com/sssjack/gitvista/blob/main/docs/remote-ssh-workspace.md">利用ガイドを見る</a>。</p>
+      </div>
+      <figure class="shot feature-shot ssh-feature-diagram">
+        <div class="ssh-diagram">
+          <div><b>Windows ワークベンチ</b><span>IDE · GitVista</span></div><span class="ssh-diagram-link">↓ SSH</span>
+          <div><b>Linux 開発サーバー</b><span>既存プロジェクト · Git CLI · .git</span></div><span class="ssh-diagram-link">↓ Git リモートプロトコル</span>
+          <div><b>GitHub / GitLab</b><span>サーバー側の既存 Git 認証</span></div>
+        </div>
+        <figcaption>リモートワークスペースの構成図（実際の製品画面ではありません）</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-copy">
+        <h3>変更を確認してからコミット</h3>
+        <p>左側でファイルを選択し、右側で差分を確認します。<b>Diff / Full Code</b> で差分と完全なソースコードを切り替え、<b>Unified / Split</b> で統合／並列ビューを切り替えられます。チェックボックスはファイル選択用で、ステージ済みという意味ではありません。一括ステージング、アンステージ、コミット、直前のコミットの修正は、すべて確認のうえ実行します。</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>作業ツリーとステージング領域を分離</b>し、意図しない変更をコミットに含めないようにします。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>並列差分と完全なソースコード</b>で、変更の前後の文脈もひと目で確認。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>プッシュプレビューで再確認する項目</b> ：HEAD、ブランチ、リモート、インデックス。内容が変わったら先に更新。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>ステージング後の未ステージ変更</b>が、確認済みのコミットに意図せず混入することはありません。</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img class="only-dark" src="assets/img/clean-diff-dark.png" alt="並列差分ビュー" loading="lazy" />
+        <img class="only-light" src="assets/img/clean-diff-light.png" alt="並列差分ビュー（ライトテーマ）" loading="lazy" />
+        <figcaption>並列差分：変更が長くても、行ごとに確認可能。</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="feature-copy">
+        <h3>リポジトリ全体をメモリに載せず、履歴を確認</h3>
+        <p>履歴はテキスト、ハッシュ、正規表現、ブランチ、作成者、日付、パスによる絞り込みに対応。取得済みのページだけでなく、Git 履歴全体が検索対象です。コミットグラフ、ファイルツリー、変更内容、完全な過去ソースコードが連動しており、ノードや接続線をクリックして該当コミットへ移動できます。</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>コミット履歴は<b>1 ページ最大 250 件</b>、ファイル履歴は<b>1 ページ 100 件</b>で、前後のページに移動できます。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>コミットグラフとリストは<b>表示範囲のみ描画</b>するため、長い履歴でも DOM 要素が大量に蓄積しません。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>大きなファイルや差分は <b>400 行／約 128 KiB</b> ごとに分割し、全内容をページ送りで閲覧できます。</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img class="only-dark" src="assets/img/interactive-graph-dark.png" alt="インタラクティブなコミットグラフ" loading="lazy" />
+        <img class="only-light" src="assets/img/interactive-graph-light.png" alt="インタラクティブなコミットグラフ（ライトテーマ）" loading="lazy" />
+        <figcaption>インタラクティブなコミットグラフ：ノードや接続線をクリックしてコミットへ移動</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-copy">
+        <h3>Fetch、Pull、Push はそれぞれ役割が異なる</h3>
+        <p>Git 用語に詳しくなくても理解できるよう、各操作に説明を付けています。ツールにはブランチ、タグ、Stash、Merge、通常の Rebase、Cherry-pick、Revert、Reset、ワークツリー、パッチ、サブモジュールが含まれます。破壊的な操作には確認があり、強制プッシュには必ず次のオプションを使用します： <code>--force-with-lease</code>。</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Fetch（取得）</b>でリモートの変更を確認 · <b>Pull（プル）</b>は既定で fast-forward のみ。履歴が分岐した場合は停止します。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>競合解決</b>では ours / theirs の選択や、手動編集して解決済みとマークした後の続行が可能です。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>書き込み操作は順番に実行</b>され、同一リポジトリで 2 つの Git 書き込みコマンドが衝突しないようにします。</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img class="only-dark" src="assets/img/ide-layout-dark.png" alt="IDE スタイルのレイアウト" loading="lazy" />
+        <img class="only-light" src="assets/img/ide-layout-light.png" alt="IDE スタイルのレイアウト（ライトテーマ）" loading="lazy" />
+        <figcaption>IDE スタイルのレイアウト：ファイルツリー・差分・履歴が連動</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="feature-copy">
+        <h3>ミニバー：必要なときだけ展開</h3>
+        <p>初回使用時に作成するため、普段は余分なプロセスを占有しません。マウスを合わせると展開し、画面端に近づけると吸着して折りたたみます。プル、直近のコミット確認、クイックコミット、プッシュプレビューが可能です。メッセージを入力するだけで、追跡可能なローカルコミットを作成できます。</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>クイックコミットでは<b>ファイルと変更元を表示</b>し、内容を確認してから実行します。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>ウィンドウを閉じる際の既定動作は<b>終了するかトレイに収納するかの確認</b>です。選択を記憶できます。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>トレイのみ表示中は<b>自動更新を停止</b>し、ウィンドウ復元時に再取得します。</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot strip">
+        <img src="assets/img/mini-bar-084.png" alt="ミニバー" width="360" height="56" loading="lazy" />
+        <figcaption>ミニバー：画面端に待機し、マウスを合わせて展開</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-copy">
+        <h3>テーマ、文字サイズ、言語を見やすく調整</h3>
+        <p>ライトテーマ 5 種類（light / sand / sky / mint / lavender）と、ダークテーマ 7 種類（dark / midnight / nord / forest / rose / darcula / deep）を搭載。中国語・英語の UI、4 段階の UI フォントサイズ、独立したコードの文字サイズ、自動折り返しに対応。パネル幅と履歴の列幅はドラッグで調整できます。</p>
+        <ul class="feature-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>12 種類のテーマ</b>。ライト／ダークそれぞれに適した構文ハイライトを用意。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>中国語 / English</b> をワンクリックで切り替え。用語にも分かりやすい説明を表示。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>パネル幅と列幅の調整</b>が可能で、狭い画面でも使いやすいレイアウトにできます。</span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-shot">
+        <img src="assets/img/appearance-084.png" alt="外観設定とテーマ選択" loading="lazy" />
+        <figcaption>外観設定：テーマ、文字サイズ、差分ビュー</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid grid-4" style="margin-top:24px">
+      <figure class="shot"><img src="assets/img/workbench-light.png" alt="ライトテーマのワークベンチ" loading="lazy" /><figcaption>ライトテーマ</figcaption></figure>
+      <figure class="shot"><img src="assets/img/history-columns-084.png" alt="履歴の列設定" loading="lazy" /><figcaption>履歴の列をカスタマイズ</figcaption></figure>
+      <figure class="shot"><img src="assets/img/settings-git.png" alt="Git 設定" loading="lazy" /><figcaption>システムの Git を指定可能</figcaption></figure>
+      <figure class="shot"><img src="assets/img/resizable-workbench.png" alt="調整可能なレイアウト" loading="lazy" /><figcaption>ドラッグ操作で自由に調整</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 对比 -->
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">機能比較</span>
+      <h2>代表的な Git クライアントとの比較</h2>
+      <p>各製品が公開する情報と公式ドキュメントをもとに、公開されている検証可能な機能のみを比較しています。対応済みと一部対応の違いは注記をご覧ください。</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="cmp">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">GitVista と代表的な Git クライアントの機能比較</caption>
+        <thead>
+          <tr>
+            <th scope="col">機能</th>
+            <th scope="col" class="col-us"><span class="cmp-name">GitVista <span class="badge">本サイト</span></span></th>
+            <th scope="col">GitHub Desktop</th>
+            <th scope="col">Sourcetree</th>
+            <th scope="col">GitKraken</th>
+            <th scope="col">Fork</th>
+            <th scope="col">TortoiseGit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">価格／ライセンス</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">無料 · MIT ライセンスのオープンソース</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">無料</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">無料</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">無料版・有料プラン</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">有料（試用版あり）</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">無料・オープンソース</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Git 同梱で追加インストール・設定不要</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Windows 版は MinGit 同梱。macOS 版はシステムの Git を使用</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Git 同梱だが内部に隠れており、トラブルシュートが難しい</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Git を同梱しているが、外部 Git の手動指定が必要になることがある</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">主にシステムの Git を使用</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">システムの Git／認証情報マネージャーを使用</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Git for Windows のインストールが必要</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">複数リポジトリの統合ワークスペース</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">親ディレクトリを開くだけで自動検出。結果をリポジトリ単位で表示</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">1 リポジトリにつき 1 ウィンドウ</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">複数タブ／ウィンドウ。統合表示なし</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Workspaces で複数リポジトリをまとめて表示</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">同等の統合画面なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">エクスプローラー内でリポジトリごとに操作</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">プッシュ前の詳細プレビュー</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">対象コミットとステージ済みの内容を表示。変更時は再確認</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">直接 Push origin</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">プッシュダイアログ。変更内容ごとのプレビューではない</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">プッシュダイアログ。変更内容ごとのプレビューではない</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">プッシュダイアログ。変更内容ごとのプレビューではない</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">プッシュダイアログ。変更内容ごとのプレビューではない</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">デスクトップのクイック操作</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">ミニバー：クイックコミット、プル、プッシュプレビュー。画面端に吸着・収納</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">UI 言語／テーマ</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">中国語／English。12 種類のテーマ、4 段階の UI フォントサイズ</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">システムのライト／ダーク設定に準拠。テーマは少数</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">ライト／ダークに対応。カスタマイズは限定的</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">複数のテーマ。一部有料</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">ライト／ダークテーマに対応</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">システムテーマに準拠</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">大規模リポジトリのページングとメモリ予算</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">ページング・表示範囲のみ描画・不要な読み取りのキャンセル。実測レポートを公開</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">予算の設定基準は非公開</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">大規模リポジトリで動作が重くなるという過去の評価</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">予算の設定基準は非公開</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">予算の設定基準は非公開</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">予算の設定基準は非公開</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">登録・ログイン不要</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">アカウント不要。起動してすぐ利用可能</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">GitHub アカウントへのログインが必要</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">一部機能には Atlassian アカウントが必要</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">アカウントへのログインが必要</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">アカウント不要</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">アカウント不要</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">コードレビュー／PR／Issue 連携</th>
+            <td class="col-us"><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">ローカル Git 操作に特化。ホスティングサービスとの統合なし</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">GitHub PR のワークフロー全体に対応</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Bitbucket／Jira と密接に連携</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">複数プラットフォームとの連携が主な特長</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">ホスティングサービスへのショートカットあり</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Linux／macOS 対応</th>
+            <td class="col-us"><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">macOS は Apple Silicon／Intel に対応。Linux 版はなし</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Win / macOS</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Windows／macOS（Linux 版の提供終了）</span></span></td>
+            <td><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">Win / macOS / Linux</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Win / macOS</span></span></td>
+            <td><span class="mark part"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="txt">Windows エクスプローラー統合</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">リソース使用量の実測レポート公開</th>
+            <td class="col-us"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="txt">テスト機の構成、シナリオ、サンプリング方法、制約を記載</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+            <td><span class="mark no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">なし</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> 対応</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg> 一部対応／条件付き</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg> 非対応</span>
+    </div>
+
+    <div class="note">
+      <b>比較表についての補足。</b>GitVista の列は本プロジェクトのソースコード、README、および <code>docs/resource-report-0.9.8.md</code>に基づいており、各項目を確認できます。他の列は各製品の公式サイト、ドキュメント、一般的な第三者による比較に基づく、作成時点での情報です。<b>製品の更新は速いため、最新情報は各公式サイトでご確認ください</b>。GitVista が現時点で<b>対応していない</b>点（ホスティングサービスの PR／Issue 統合、Linux 向け配布パッケージなし）も掲載しています。GitVista はローカルの Git 操作に特化したデスクトップツールであり、あらゆる機能を提供するプラットフォームクライアントではありません。
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 实测报告 -->
+<section class="section sec-soft" id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">利用レポート</span>
+      <h2>インストールサイズとメモリ：単に「軽量」と宣伝するのではなく、実測値を公開</h2>
+      <p>測定日：2026-09-27。Windows x64 環境で、インストール済みの 0.9.7 と製品ビルドの 0.9.8 を比較。詳細レポート： <code>docs/resource-report-0.9.8.md</code>。</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="v">121.09 <small>MiB</small></div>
+        <div class="k">Windows インストーラー</div>
+        <div class="d flat">GitVista-0.9.8-Setup-x64.exe</div>
+      </div>
+      <div class="stat">
+        <div class="v">478.93 <small>MiB</small></div>
+        <div class="k">展開後の実行可能プログラム</div>
+        <div class="d down">0.9.7 の 510.74 MiB から 31.81 MiB 減少</div>
+      </div>
+      <div class="stat">
+        <div class="v">0.92 <small>MiB</small></div>
+        <div class="k">アプリケーションコードのアーカイブ app.asar</div>
+        <div class="d down">32.79 MiB から削減</div>
+      </div>
+      <div class="stat">
+        <div class="v">276.3 <small>MiB</small></div>
+        <div class="k">フォアグラウンドのメインウィンドウ：プライベートメモリ平均</div>
+        <div class="d down">0.9.7 から 40.3 MiB（12.7%）減少</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="panel">
+        <h3>実際のフォアグラウンドのメインウィンドウ：プライベートメモリ比較</h3>
+        <p style="font-size:13.3px;color:var(--text-muted)">
+          コンテンツ領域は同じ 1560 × 1000、DPR 1。サンプル取得前後に画面の表示状態と、Windows の実際の前面ウィンドウが対象プロセスに属することを確認し、それぞれ 5 回計測。
+        </p>
+        <div class="bars" style="margin-top:22px">
+          <div class="bar-row">
+            <span class="lbl">0.9.7 プライベートメモリ</span>
+            <span class="bar-track"><span class="bar old" style="width:100%"></span></span>
+            <span class="bar-val"><b>316.7</b> MiB</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">0.9.8 プライベートメモリ</span>
+            <span class="bar-track"><span class="bar new" style="width:87.3%"></span></span>
+            <span class="bar-val"><b>276.3</b> MiB</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">0.9.7 ワーキングセット</span>
+            <span class="bar-track"><span class="bar old" style="width:100%"></span></span>
+            <span class="bar-val"><b>497.4</b> MiB</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">0.9.8 ワーキングセット</span>
+            <span class="bar-track"><span class="bar new" style="width:80.9%"></span></span>
+            <span class="bar-val"><b>402.5</b> MiB</span>
+          </div>
+        </div>
+        <p style="font-size:12.3px;color:var(--text-dim);margin-top:18px">
+          アプリケーションのプロセス数が 5 から 4 に減少。最小値～最大値：0.9.8 のプライベートメモリは 276.34～276.36 MiB。
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>使用シナリオごとのプライベートメモリ（MiB）</h3>
+        <p style="font-size:13.3px;color:var(--text-muted)">各シナリオ 5 回の平均値。この測定では Windows がメインウィンドウを非表示／遮蔽と判定したため、このデータはバックグラウンド時の参考値とし、フォアグラウンドの低メモリ使用量の宣伝には用いません。</p>
+        <div class="table-scroll" style="margin-top:18px;border-radius:6px">
+          <table class="cmp" style="min-width:0;font-size:12.8px">
+            <thead>
+              <tr><th scope="col">活用例</th><th scope="col">0.9.7</th><th scope="col" class="col-us">0.9.8</th><th scope="col">変化</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">メインウィンドウをバックグラウンドで起動</th><td>216.0</td><td class="col-us">164.9</td><td style="color:var(--green)">−51.1</td></tr>
+              <tr><th scope="row">バックグラウンドで履歴切り替え後</th><td>217.9</td><td class="col-us">161.5</td><td style="color:var(--green)">−56.4</td></tr>
+              <tr><th scope="row">ミニモードに移行</th><td>219.0</td><td class="col-us">210.4</td><td style="color:var(--green)">−8.6</td></tr>
+              <tr><th scope="row">トレイ収納から 70 秒後</th><td>212.3</td><td class="col-us">205.3</td><td style="color:var(--green)">−7.0</td></tr>
+              <tr><th scope="row">メインウィンドウの復元後、再びバックグラウンド</th><td>287.5</td><td class="col-us">209.5</td><td style="color:var(--green)">−78.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="panel">
+        <h3>サイズの内訳：3 つの異なる基準</h3>
+        <p style="font-size:13.3px;color:var(--text-muted);margin-bottom:16px">
+          ソースコードのサイズ、開発ディレクトリのサイズ、インストール後のサイズは、それぞれ別の指標です。<code>node_modules</code>、過去のインストールパッケージ、テスト用ブラウザーのディレクトリをすべて実行に必要な容量として計上することはできません。
+        </p>
+        <dl class="kv">
+          <dt>ソースコードとドキュメント</dt><dd>約 4.85 MiB</dd>
+          <dt>インストーラー</dt><dd>121.09 MiB</dd>
+          <dt>ポータブル版</dt><dd>120.90 MiB</dd>
+          <dt>展開後の実行可能プログラム</dt><dd>478.93 MiB</dd>
+          <dt>アプリケーションコード app.asar</dt><dd>0.92 MiB</dd>
+          <dt>同梱 MinGit</dt><dd>110.55 MiB（展開後のプログラムの一部。二重に加算しない）</dd>
+        </dl>
+        <p style="font-size:12.3px;color:var(--text-dim);margin-top:16px">
+          GitVista は Electron ベースで、ブラウザーのランタイムを含みます。デプロイや複雑な設定は不要ですが、数 MB のネイティブツールではありません。サイズを正直に公開しています。
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>実装済みのリソース制限</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>全体で最大 <b>6 つの Git 子プロセス</b>、各リポジトリで <b>2 つの読み取り</b>、最大 <b>8 つの実行中の完全な読み取りクエリ</b></span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>読み取りバッファーの総予算 <b>32 MiB</b>、HTTP キャッシュの予算 <b>32 MiB</b></span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>再生成可能なキャッシュの合計が <b>128 MiB</b> を超えると次回起動時にメンテナンス。設定画面から手動で削除可能</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>単一リポジトリのワークベンチを非表示にして <b>60 秒</b>が経過すると、履歴、差分、ソースコードなどの読み取り専用データを解放。下書きや絞り込み位置は保持</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>削除対象はアプリケーションの所有と確認できるファイルのみ</b>。リポジトリ、コミットの下書き、設定は削除しません</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="panel">
+        <h3>実際に実施した検証</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>バックエンド 16 項目</b>：100 回連続でプレビューしても、実際のオブジェクト数とインデックスのバイト数は不変</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>キャッシュメンテナンス 7 項目</b>：予算超過時の回収、設定と永続ストレージの保持、ディレクトリジャンクションの拒否</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>インストールと削除 38 項目</b>を隔離環境で検証。ダウンロード失敗時の既存成果物の保持、アンインストール時の範囲外削除防止を含む</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>UI とデータ規模</b>：100 リポジトリ、10,100 コミットのページング、100,001 行のソースコードの復元、ミニウィンドウでは 100,005 行のパッチを最大 400 行ずつ描画</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>ウィンドウ非表示</b>：60.314 秒で解放が開始され、70 秒時点で DOM 要素数が 1,734 から 384 に減少</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>このレポートからは断定できないこと</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>これは<b>1 台のマシンでの短時間の比較測定</b>です。旧版を先に、新版を後に実行しており、システムのファイルキャッシュ、GC、GPU ドライバー、サンプル取得のタイミングが数値に影響します。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>8 時間または数日間の実行でメモリリークがないことを証明するものではなく、終日の耐久テストを実施したとも主張しません。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>シーケンシャル読み書きの経路は実測しておらず、レポートには検証済みの範囲のみ記載しています。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>32 MiB は読み取りバッファーの予算であり、<b>アプリケーション全体のメモリ上限ではありません</b>。128 MiB はメンテナンスのしきい値であり、常時適用される厳密な上限ではありません。</span></li>
+        </ul>
+        <p style="font-size:12.6px;color:var(--text-dim);margin-top:18px">
+          テスト機：AMD Ryzen 7 5800H、論理プロセッサー 16 個、OS が認識するメモリ 13.86 GiB、Windows カーネル 10.0.26200。両バージョンとも Electron 44.4.5。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 使用说明 -->
+<section class="section" id="guide">
+  <div class="wrap-narrow">
+    <div class="sec-head">
+      <span class="eyebrow">利用ガイド</span>
+      <h2>インストールから最初のコミットまで、およそ 3 分</h2>
+      <p>インストール、リポジトリを開く、変更確認、コミット、プッシュの順に説明します。</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h3>インストール</h3>
+          <p><b>macOS：</b>「この Mac について」でチップを確認し、対応する Apple Silicon／Intel DMG をダウンロードして GitVista を「アプリケーション」にドラッグします。Mac 版はシステムの Git を使用します。 <code>git --version</code> で確認し、未インストールの場合は <code>xcode-select --install</code> を実行してインストールするか、Homebrew で Git をインストールしてください。</p>
+          <p>インストーラー <code>GitVista-0.9.9-Setup-x64.exe</code> をダウンロードします。インストール先は選択でき、既定の推奨先は <code>D:\LenovoSoftstore\GitVista</code>です。デスクトップに <b>GitVista</b> のショートカットを作成します。起動時に管理者権限以外の特別な設定は不要です。</p>
+          <p>また、 <code>GitVista-0.9.9-Windows-x64.exe</code> のポータブル版も利用できます。起動時に展開が必要なため、日常的に頻繁に使用する場合はインストール版がおすすめです。ポータブル版はディスク容量を使わないわけではなく、インストール手順を省ける形式です。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h3>リポジトリまたはワークスペースを開く</h3>
+          <p>内部に <code>.git</code> があるディレクトリを開くと単一リポジトリのワークベンチに、複数のプロジェクトを含む親ディレクトリを開くと複数リポジトリのワークスペースに移動します。親ディレクトリを指定してリモートリポジトリをクローンし、完了後に自動で開くこともできます。直近の場所はローカルに最大 30 件保存されます。</p>
+          <p>複数リポジトリの一括操作では、成功、失敗、スキップをリポジトリ単位で報告します。リポジトリをまたいだトランザクションではないため、あるリポジトリで失敗しても、他のリポジトリで完了したコミットやプッシュは取り消されません。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h3>変更を確認してからコミット</h3>
+          <p>左側でファイルを選択し、右側で差分を確認します。チェックボックスはファイル選択用で、ステージ済みという意味ではありません。一括ステージング、アンステージ、コミット、直前のコミットの修正が可能です。</p>
+          <p>ミニバーの <b>Quick commit（クイックコミット）</b> ではファイルと変更元を確認し、メッセージを記入してローカルコミットを作成します。<b>ローカルコミットが成功しても、リモートへのプッシュが完了したわけではありません。</b></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">4</div>
+        <div>
+          <h3>Fetch、Pull、Commit、Push の 4 つの操作</h3>
+          <div class="table-scroll" style="margin-top:14px;border-radius:6px">
+            <table class="cmp" style="min-width:0;font-size:13.2px">
+              <thead><tr><th scope="col">操作</th><th scope="col">分かりやすい説明</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fetch／取得</th><td>リモートの新しい変更を取得して、リモート追跡参照を更新する</td></tr>
+                <tr><th scope="row">Pull／プル</th><td>リモートの変更を現在のブランチに取り込む。既定は fast-forward のみで、履歴の分岐時は停止する</td></tr>
+                <tr><th scope="row">Commit／コミット</th><td>ローカルの変更を追跡可能なバージョンとして記録する</td></tr>
+                <tr><th scope="row">Push／プッシュ</th><td>ローカルのコミットを設定済みリモートへ送信する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:14px">プッシュ前にはプッシュプレビューで対象コミットとステージ済みの内容を確認します。実行前に HEAD、ブランチ、リモート、インデックスを再確認します。ツールにはブランチ、タグ、Stash、Merge、通常の Rebase、Cherry-pick、Revert、Reset、ワークツリー、パッチ、サブモジュールも含まれます。破壊的な操作には確認があり、強制プッシュには次のオプションを使用します： <code>--force-with-lease</code>。</p>
+          <p>競合は ours / theirs の選択、または手動編集後に解決済みとマークして Git 操作を続行できます。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">5</div>
+        <div>
+          <h3>必要なときに展開し、使い終わったら収納</h3>
+          <p>タイトルバーの <b>—</b> でタスクバーに最小化。タイトルバーの <b>×</b> で閉じる際は、既定で終了するか右下のトレイに収納するかを確認します。選択を記憶でき、後から <b>設定 → 一般</b> で変更できます。</p>
+          <p><b>Mini bar（ミニバー）</b>は初回使用時に作成され、マウスを合わせると展開し、画面端に吸着して収納できます。トレイだけを表示している間は履歴の自動更新を停止し、ウィンドウ復元時に再取得します。Git の書き込みや設定保存の処理中は直接終了できないため、作業途中でアプリを閉じてしまうことを防ぎます。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">6</div>
+        <div>
+          <h3>ソースコードからビルド（任意）</h3>
+          <p>Windows または macOS、Node.js 22.12+ が必要です。Mac では依存関係のインストール後に <code>npm run package:mac</code>を実行すると、成果物は <code>release/macos-バージョン-ビルドID/</code>に作成されます。以下のローカルインストール・クリーンアップ用コマンドは Windows 専用です。</p>
+          <pre class="code"><span class="c"># ソースコードの取得と依存関係のインストール</span>
+git clone https://github.com/sssjack/gitvista.git
+<span class="p">cd</span> gitvista
+npm ci
+
+<span class="c"># 開発モード（127.0.0.1:5179 のみで待ち受け）</span>
+npm run dev
+
+<span class="c"># Windows x64 のインストーラーとポータブル版を作成（release/ に出力）</span>
+npm run package
+
+<span class="c"># ローカルで実行できる展開済みディレクトリのみを作成</span>
+npm run package:dir</pre>
+          <div class="copy-row">
+            <button class="copy-btn" data-copy="git clone https://github.com/sssjack/gitvista.git&#10;cd gitvista&#10;npm ci&#10;npm run package">コマンドをコピー</button>
+          </div>
+          <p style="margin-top:14px">パッケージ化時に MinGit 2.47.1 を取得して検証します。利用可能な既存バージョンは再利用し、ダウンロードやビルドに失敗しても直前の成功成果物を上書きしません。配布物にはアプリのビルド成果物と実行に必要なファイルのみを含めます。配布物に含めないもの：開発用の依存パッケージ一式、つまり <code>node_modules</code>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:36px">
+      <div class="panel">
+        <h3>操作時のポイント</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>絞り込みは履歴全体が対象</b>で、現在のページに限定されません。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>区切り線をドラッグ</b>して、パネル幅や列幅を調整できます。狭い画面でも使いやすく配置できます。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>グラフ上の<b>途切れた親ノード</b>は現在の表示範囲外にあることを示し、コミットが失われたわけではありません。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>設定 → 一般 → ストレージとパフォーマンス</b>では現在のプロセスメモリとキャッシュを確認し、再生成可能なキャッシュを手動で削除できます。</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>機能の範囲と制限</h3>
+        <ul class="check-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>IDE やフル機能のコードエディターではありません。過去の完全なソースコードは主に閲覧用です。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>単一ファイルのテキスト読み取りには <b>4 MiB の制限</b>があります。大きな差分は切り詰めて通知します。ページングによって安全上限がなくなるわけではありません。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>同梱されている MinGit には Git Bash や Perl 拡張などの完全な環境は含まれません。特殊なフックには設定からシステムの Git を指定してください。</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg><span>バイナリや無効な UTF-8 ファイルを通常のテキストとして保存しません。Git オブジェクトが不足している場合はエラーを表示し、勝手にリポジトリをリセットしません。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:24px">
+      <figure class="shot"><img src="assets/img/clone-repository-084.png" alt="リポジトリのクローン" loading="lazy" /><figcaption>リポジトリのクローン：親ディレクトリを指定し、完了後に自動で開く</figcaption></figure>
+      <figure class="shot"><img src="assets/img/folder-tree.png" alt="ファイルツリーと履歴" loading="lazy" /><figcaption>ファイルツリーと履歴が連動</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 下载 -->
+<section class="section sec-soft" id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ダウンロード</span>
+      <h2>まずインストールしてリポジトリを開き、使いやすさを実感してください</h2>
+      <p>バージョン 0.9.9 · Windows x64 / macOS 13+ · アカウント登録不要</p>
+    </div>
+
+    <div class="dl-grid">
+      <div class="dl-main">
+        <h3>GitVista 0.9.9 for Windows / macOS</h3>
+        <p>Windows ではインストール版がおすすめです。Mac はチップに対応する DMG を選択し、開いたら GitVista を「アプリケーション」にドラッグしてください。</p>
+        <div class="dl-actions">
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe">
+            <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg></span>
+            <span class="body">
+              <span class="nm">インストール版（推奨）</span>
+              <span class="mt">GitVista-0.9.9-Setup-x64.exe · 121.11 MiB</span>
+            </span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Windows-x64.exe">
+            <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 9v6m-3-3 3 3 3-3"/></svg></span>
+            <span class="body">
+              <span class="nm">ポータブル版</span>
+              <span class="mt">GitVista-0.9.9-Windows-x64.exe · 120.91 MiB</span>
+            </span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg">
+            <span class="mi" aria-hidden="true">↓</span>
+            <span class="body"><span class="nm">Mac · Apple Silicon（M シリーズ）</span><span class="mt">GitVista-0.9.9-macOS-arm64.dmg · 122.09 MiB · macOS 13+</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg">
+            <span class="mi" aria-hidden="true">↓</span>
+            <span class="body"><span class="nm">Mac · Intel</span><span class="mt">GitVista-0.9.9-macOS-x64.dmg · 127.35 MiB · macOS 13+</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista/releases/latest">
+            <span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h7l2 2h5v13z"/></svg></span>
+            <span class="body">
+              <span class="nm">すべてのバージョンとチェックサムを確認</span>
+              <span class="mt">github.com/sssjack/gitvista/releases</span>
+            </span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+        <p style="font-size:12.4px;color:var(--text-dim);margin-top:20px">
+          Windows では初回実行時に発行元が不明と警告される場合があります。これはコード署名を行っていないためで、パッケージ作成の不具合ではありません。「詳細情報 → 実行」で起動できます。
+        </p>
+        <p style="font-size:12.4px;color:var(--text-dim);margin-top:16px">Mac 版には ad-hoc 署名が施されていますが、Apple Developer ID 署名および公証は未実施です。初回起動がブロックされた場合は、ダウンロード元を確認のうえ「システム設定 → プライバシーとセキュリティ」で「このまま開く」を選択してください。詳しくは <a href="https://support.apple.com/zh-cn/102445">Apple の案内</a>をご覧ください。ZIP 版とチェックサムは Release ページに掲載しています。</p>
+      </div>
+
+      <div class="dl-side">
+        <div class="panel">
+          <h4>システム要件</h4>
+          <ul>
+            <li>Windows 10 / 11，x64</li>
+            <li>ディスク：インストール後 約 479 MiB（同梱 MinGit を含む）</li>
+            <li>メモリ：フォアグラウンドのメインウィンドウの実測プライベートメモリ平均 約 276 MiB</li>
+            <li>Windows 版は Git 同梱。Mac 版はコマンドラインツールまたは Homebrew の Git が必要</li>
+            <li>macOS 13+、Apple Silicon（M シリーズ）または Intel</li>
+            <li>両プラットフォームとも Node.js 不要。上記のディスクとメモリは Windows での実測値です</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>インストール前に知っておきたいこと</h4>
+          <ul>
+            <li>ローカルワークスペースのコード読み取りと解析はローカルで行います。試験的な SSH ワークスペースでは接続したサーバー側で Git を実行します。同期は各リポジトリの既存リモート設定と認証方式に従います。</li>
+            <li>HTTPS トークン／パスワードはアプリケーションの実行中のメモリにのみ保持されます。SSH と認証情報ヘルパーはシステムの設定に従います。</li>
+            <li>MIT ライセンスに基づき、自由に利用、改変、再配布できます。サードパーティーの依存関係には各々のライセンスが適用されます。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>ソースコード</h4>
+          <p style="margin-bottom:12px">自分でビルドしたい方、ソースコードを先に確認したい方：</p>
+          <a class="dl-item" href="https://github.com/sssjack/gitvista" style="padding:11px 13px">
+            <span class="mi" style="width:28px;height:28px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+            <span class="body"><span class="nm">sssjack/gitvista</span><span class="mt">GitHub リポジトリ</span></span>
+            <span class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ 页脚 -->
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px">
+        <img src="assets/icon.png" alt="" width="20" height="20" style="border-radius:6px" />
+        <b style="color:var(--text);font-size:13.5px">GitVista</b>
+        <span>0.9.9</span>
+      </div>
+      <div>変更をひとつずつ確認し、安心してコミット。 · Windows / macOS 向け Git デスクトップツール</div>
+    </div>
+    <nav class="foot-links">
+      <a href="#why">特長</a>
+      <a href="#scenes">活用例</a>
+      <a href="#features">機能</a>
+      <a href="#compare">比較</a>
+      <a href="#report">実測レポート</a>
+      <a href="#guide">利用ガイド</a>
+      <a href="https://github.com/sssjack/gitvista">GitHub</a>
+      <a href="https://github.com/sssjack/gitvista/blob/main/LICENSE">MIT ライセンス</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:22px;font-size:12px;color:var(--text-dim)">
+    リソース使用量比較のサイズとメモリは 0.9.8 の短時間実測レポートに基づきます。ダウンロード欄は 0.9.9 の実際のパッケージサイズです。リポジトリの規模や利用方法によって実測値は変わります。画面のスクリーンショットはデモデータです。
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'コピーしました';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // 让导航链接平滑滚动并处理无 JS 时的降级
+  if ('scrollBehavior' in document.documentElement.style) {
+    document.documentElement.style.scrollBehavior = 'smooth';
+  }
+
+  // 明亮 / 深色主题切换
+  (function () {
+    var KEY = 'gitvista-site-theme';
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    if (!btn) return;
+
+    function current() {
+      return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+    function syncLabel(theme) {
+      // 读屏用户听到的是"切到另一种主题"的动作，而不是当前状态
+      btn.setAttribute('aria-label', theme === 'light' ? 'ダークテーマに切り替え' : 'ライトテーマに切り替え');
+      btn.setAttribute('title', theme === 'light' ? 'ダークテーマに切り替え' : 'ライトテーマに切り替え');
+    }
+    function apply(theme) {
+      if (theme === 'light') root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+      syncLabel(theme);
+    }
+
+    apply(current());
+
+    btn.addEventListener('click', function () {
+      var next = current() === 'light' ? 'dark' : 'light';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) { /* 忽略隐私模式写入失败 */ }
+    });
+  })();
+
+  // 截图点击放大：缩略图看不清界面细节，点开看整图。
+  // 图片本身照常渲染，脚本只负责加上交互，禁用 JS 时页面不受影响。
+  (function () {
+    var shots = [];          // 当前主题下可放大的截图，按页面上出现的顺序
+    var index = 0;
+    var lastFocus = null;    // 关闭后把焦点还给触发的那张图
+
+    function figures() {
+      return [].slice.call(document.querySelectorAll('figure.shot'));
+    }
+
+    // 每个 figure 只取当前主题下真正可见的那张图：
+    // 深浅配色的双版本靠 CSS display 切换，不能把两张都算进列表。
+    function pickImage(fig) {
+      var imgs = [].slice.call(fig.querySelectorAll('img'));
+      var i, im;
+      for (i = 0; i < imgs.length; i++) {
+        im = imgs[i];
+        if (im.getAttribute('aria-hidden') === 'true') continue;
+        if (window.getComputedStyle(im).display === 'none') continue;
+        return im;
+      }
+      return null;
+    }
+
+    // 迷你横条是 360×56 的长条，放大没有意义，直接跳过
+    function tooSmall(im) {
+      var w = parseInt(im.getAttribute('width'), 10) || 0;
+      var h = parseInt(im.getAttribute('height'), 10) || 0;
+      return (w && w < 120) || (h && h < 120);
+    }
+
+    function collect() {
+      shots = [];
+      figures().forEach(function (fig) {
+        var im = pickImage(fig);
+        if (!im || !im.getAttribute('src')) return;
+        if (tooSmall(im)) return;
+        if (!im.getAttribute('alt')) return;      // 纯装饰图不参与
+        var cap = fig.querySelector('figcaption');
+        shots.push({
+          img: im,
+          src: im.getAttribute('src'),
+          title: im.getAttribute('alt'),
+          caption: cap ? cap.textContent.trim() : ''
+        });
+        fig.classList.add('js-zoomable');
+        im.setAttribute('tabindex', '0');
+      });
+    }
+
+    collect();
+    if (!shots.length) return;
+
+    var box = document.createElement('div');
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'スクリーンショットビューアー');
+    box.hidden = true;
+    box.innerHTML = [
+      '<div class="lb-bar">',
+      '  <span class="lb-count"></span>',
+      '  <span class="lb-title"></span>',
+      '  <span class="lb-spacer"></span>',
+      '  <button class="lb-btn lb-zoom" type="button"></button>',
+      '  <button class="lb-btn lb-close" type="button" aria-label="ビューアーを閉じる" title="閉じる（Esc）">',
+      '    <svg class="lb-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+      '  </button>',
+      '</div>',
+      '<div class="lb-stage">',
+      '  <button class="lb-btn lb-nav lb-prev" type="button" aria-label="前のスクリーンショット" title="前へ（←）">',
+      '    <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+      '  </button>',
+      '  <img class="lb-img" alt="" />',
+      '  <button class="lb-btn lb-nav lb-next" type="button" aria-label="次のスクリーンショット" title="次へ（→）">',
+      '    <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+      '  </button>',
+      '</div>',
+      '<p class="lb-cap"></p>'
+    ].join('');
+    document.body.appendChild(box);
+
+    var stage = box.querySelector('.lb-stage');
+    var bigImg = box.querySelector('.lb-img');
+    var titleEl = box.querySelector('.lb-title');
+    var countEl = box.querySelector('.lb-count');
+    var capEl = box.querySelector('.lb-cap');
+    var zoomBtn = box.querySelector('.lb-zoom');
+    var closeBtn = box.querySelector('.lb-close');
+    var prevBtn = box.querySelector('.lb-prev');
+    var nextBtn = box.querySelector('.lb-next');
+
+    function isActual() { return box.classList.contains('is-actual'); }
+
+    function setZoom(actual) {
+      box.classList.toggle('is-actual', actual);
+      zoomBtn.textContent = actual ? '画面に合わせる' : '1:1';
+      zoomBtn.setAttribute('aria-label', actual ? '画面に合わせる' : '原寸表示に切り替え');
+      zoomBtn.setAttribute('title', actual ? '画面に合わせる' : '原寸 1:1');
+      if (!actual) stage.scrollTop = 0, stage.scrollLeft = 0;
+    }
+
+    function render() {
+      var s = shots[index];
+      bigImg.setAttribute('src', s.src);
+      bigImg.setAttribute('alt', s.title);
+      titleEl.textContent = s.title;
+      capEl.textContent = s.caption;
+      countEl.textContent = (index + 1) + ' / ' + shots.length;
+      setZoom(false);
+      var single = shots.length < 2;
+      prevBtn.disabled = nextBtn.disabled = single;
+      prevBtn.hidden = nextBtn.hidden = single;
+    }
+
+    function open(i, trigger) {
+      lastFocus = trigger || document.activeElement;
+      index = (i + shots.length) % shots.length;
+      render();
+      box.hidden = false;
+      // 下一帧再加 is-open，否则 opacity 过渡不会触发
+      requestAnimationFrame(function () { box.classList.add('is-open'); });
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function move(step) {
+      index = (index + step + shots.length) % shots.length;
+      render();
+    }
+
+    function close() {
+      box.classList.remove('is-open');
+      box.hidden = true;
+      document.body.style.overflow = '';
+      // 焦点归还给触发的图片，键盘用户不会掉到页面顶部
+      if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+      lastFocus = null;
+    }
+
+    function openFrom(im) {
+      var target = -1;
+      var i;
+      // 主题切换后重建过列表，这里用当前 DOM 的图片重新定位
+      collect();
+      for (i = 0; i < shots.length; i++) {
+        if (shots[i].img === im) { target = i; break; }
+      }
+      if (target < 0) return;
+      open(target, im);
+    }
+
+    // js-zoomable 挂在 figure 上（角标需要它做定位），
+    // 所以从被点的图片往上找所属 figure，而不是看图片自己的类名。
+    function zoomableFigure(el) {
+      if (!el || el.nodeName !== 'IMG') return null;
+      var fig = el.closest ? el.closest('figure.shot.js-zoomable') : null;
+      if (!fig) return null;
+      // 只认列表里当前可见的那张；双版本的另一张此时是 display:none
+      return pickImage(fig) === el ? fig : null;
+    }
+
+    document.addEventListener('click', function (e) {
+      var fig = zoomableFigure(e.target);
+      if (fig) openFrom(pickImage(fig));
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (zoomableFigure(t) && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openFrom(t);
+        return;
+      }
+      if (box.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', function () { move(-1); });
+    nextBtn.addEventListener('click', function () { move(1); });
+    zoomBtn.addEventListener('click', function () { setZoom(!isActual()); });
+    // 点图片以外的舞台区域关闭，点图片本身不关（1:1 模式下要看细节）
+    stage.addEventListener('click', function (e) {
+      if (e.target === stage) close();
+    });
+
+    // 主题切换会换掉 .only-dark / .only-light 两张图，列表要跟着重建。
+    // 正在看图时干脆关掉：图源换掉再原地保留位置，视觉上是突兀的。
+    new MutationObserver(function () {
+      if (!box.hidden) close();
+      collect();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+})();
+</script>
+
+</body>
+</html>
