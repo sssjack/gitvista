@@ -3,7 +3,7 @@ name: GitVista 0.9.9 verified release
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/release-0.9.9.yml', 'scripts/test-ssh-workspace.mjs', 'scripts/test-local-workspace.mjs', 'scripts/test-packaged-app.mjs', 'electron/**', 'src/**', 'shared/**', 'package*.json']
+    paths: ['.github/workflows/release-0.9.9.yml', 'scripts/test-ssh-workspace.mjs', 'scripts/test-local-workspace.mjs', 'scripts/test-packaged-app.mjs', 'scripts/package.mjs', 'electron/**', 'src/**', 'shared/**', 'package*.json']
   workflow_dispatch:
 
 permissions:

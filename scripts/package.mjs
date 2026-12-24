@@ -22,7 +22,7 @@ await mkdir(stage, { recursive: true });
 await writeFile(path.join(stage, '.gitvista-build.json'), JSON.stringify({ owner: 'cn.gitvista.desktop', schema: 1, pid: process.pid, created: new Date().toISOString() }));
 try {
   const targets = process.argv.includes('--dir') ? ['--win', '--dir'] : ['--win', 'nsis', 'portable'];
-  await run(process.execPath, [path.join(root, 'node_modules', 'electron-builder', 'cli.js'), ...targets, '--x64', `--config.directories.output=${stage}`]);
+  await run(process.execPath, [path.join(root, 'node_modules', 'electron-builder', 'cli.js'), ...targets, '--x64', '--publish', 'never', `--config.directories.output=${stage}`]);
   await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(root, 'scripts', 'publish-build.ps1'), '-StagingDirectory', stage]);
 } catch (error) {
   process.exitCode = 1;
