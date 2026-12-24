@@ -1,0 +1,75 @@
+name: Publish verified GitVista 0.9.9 artifacts
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-verified-0.9.9.yml']
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: gitvista-publish-verified-0.9.9
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUILD_RUN: '51576970829'
+      SOURCE_SHA: '10010d8902ba1d5f9b87f92072cb9a1f4615cc79'
+    steps:
+      - name: Confirm source and all three native build gates
+        run: |
+          gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN" > run.json
+          jq -e --arg sha "$SOURCE_SHA" '.head_sha == $sha and .head_branch == "main" and .path == ".github/workflows/release-0.9.9.yml" and .status == "completed"' run.json
+          gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN/jobs?filter=latest&per_page=100" > jobs.json
+          for job in 'build (windows-2025, x64, Windows)' 'build (macos-15, arm64, macOS)' 'build (macos-15-intel, x64, macOS)'; do
+            jq -e --arg job "$job" 'any(.jobs[]; .name == $job and .conclusion == "success")' jobs.json
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: GitVista-*
+          path: verified-artifacts
+          merge-multiple: false
+          run-id: '51576970829'
+          github-token: ${{ github.token }}
+      - name: Validate and flatten exactly six release packages
+        run: |
+          mkdir publish
+          find verified-artifacts -type f -print
+          for name in GitVista-0.9.9-Setup-x64.exe GitVista-0.9.9-Windows-x64.exe GitVista-0.9.9-macOS-arm64.dmg GitVista-0.9.9-macOS-arm64.zip GitVista-0.9.9-macOS-x64.dmg GitVista-0.9.9-macOS-x64.zip; do
+            mapfile -t matches < <(find verified-artifacts -type f -name "$name")
+            test "${#matches[@]}" = 1
+            test -s "${matches[0]}"
+            cp "${matches[0]}" "publish/$name"
+          done
+          cd publish
+          sha256sum GitVista-0.9.9-*.exe GitVista-0.9.9-*.dmg GitVista-0.9.9-*.zip > GitVista-0.9.9-SHA256SUMS.txt
+          if gh release view v0.9.9 >/dev/null 2>&1; then
+            echo 'Release already exists, refusing to overwrite.'
+            exit 1
+          fi
+          cat > /tmp/gitvista-release-notes.md <<'NOTES'
+          ## 新增 SSH 远程工作区（实验性）
+          - 连接 Linux 服务器中已有的 Git 工作项目，不必本地克隆或挂载。
+          - 通过独立工作区查看分支图、状态、差异、提交历史和同步操作。
+          - 依赖系统 OpenSSH、已验证的主机密钥与密钥/SSH agent 认证；暂不支持应用内交互密码及 MFA。
+          - 原有本地仓库、多项目工作台和迷你快捷工具栏保留。
+
+          ## 下载与验证
+          Windows 10/11 x64：安装版或便携版，内置 MinGit。
+          macOS 13+：Apple Silicon 与 Intel，DMG 或 ZIP；ad-hoc 签名，未公证。
+          各平台原生启动、原有本地 Git 基本操作、SSH IPC 隔离回归通过；SSH 的完整 Windows → Ubuntu 真实服务器场景尚需用户验证。
+          使用说明：https://github.com/sssjack/gitvista/blob/main/docs/remote-ssh-workspace.md
+          NOTES
+          gh release create v0.9.9 GitVista-0.9.9-* --target "$SOURCE_SHA" --title "GitVista 0.9.9" --notes-file /tmp/gitvista-release-notes.md --draft
+          gh release view v0.9.9 --json isDraft,assets --jq '.isDraft and (.assets | length == 7)' | grep -qx true
+          gh release edit v0.9.9 --draft=false --latest
+          gh release view v0.9.9 --json tagName,isDraft,assets,url
