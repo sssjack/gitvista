@@ -1,0 +1,126 @@
+name: GitVista 0.9.9 verified release
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-0.9.9.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitvista-release-0.9.9
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            arch: x64
+            platform: Windows
+          - os: macos-15
+            arch: arm64
+            platform: macOS
+          - os: macos-15-intel
+            arch: x64
+            platform: macOS
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify release version
+        run: node -e "if(require('./package.json').version !== '0.9.9') process.exit(1)"
+      - run: npm ci
+      - run: npm run test:local
+      - if: runner.os == 'macOS'
+        run: npm run test:ssh
+      - name: Windows installer and portable
+        if: runner.os == 'Windows'
+        run: npm run package
+      - name: Verify native Windows application
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          EXPECTED_ARCH: x64
+        run: |
+          $env:APP_EXECUTABLE = (Resolve-Path release/win-unpacked/GitVista.exe).Path
+          ssh -V
+          node scripts/test-packaged-app.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($name in @('GitVista-0.9.9-Setup-x64.exe','GitVista-0.9.9-Windows-x64.exe')) {
+            if (!(Test-Path "release/$name") -or (Get-Item "release/$name").Length -lt 10MB) { throw "Missing or invalid package: $name" }
+          }
+      - name: Package macOS
+        if: runner.os == 'macOS'
+        run: npm run package:mac -- --${{ matrix.arch }}
+      - name: Verify native macOS application
+        if: runner.os == 'macOS'
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          APP=$(find release/macos-* -name GitVista.app -maxdepth 2 -type d | head -1)
+          codesign --verify --deep --strict "$APP"
+          hdiutil verify release/macos-*/*.dmg
+          export APP_EXECUTABLE="$PWD/$APP/Contents/MacOS/GitVista"
+          node scripts/test-packaged-app.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GitVista-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            release/GitVista-0.9.9-*-x64.exe
+            release/macos-*/*.dmg
+            release/macos-*/*.zip
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: GitVista-*
+          path: publish
+          merge-multiple: true
+      - name: Verify six expected files and create new release
+        run: |
+          cd publish
+          for name in GitVista-0.9.9-Setup-x64.exe GitVista-0.9.9-Windows-x64.exe GitVista-0.9.9-macOS-arm64.dmg GitVista-0.9.9-macOS-arm64.zip GitVista-0.9.9-macOS-x64.dmg GitVista-0.9.9-macOS-x64.zip; do
+            test -s "$name"
+          done
+          sha256sum GitVista-0.9.9-*.exe GitVista-0.9.9-*.dmg GitVista-0.9.9-*.zip > GitVista-0.9.9-SHA256SUMS.txt
+          if gh release view v0.9.9 >/dev/null 2>&1; then
+            echo 'Release already exists, refusing to overwrite.'
+            exit 1
+          fi
+          cat > /tmp/gitvista-release-notes.md <<'NOTES'
+          ## 新增 SSH 远程工作区（实验性）
+          - 连接 Linux 服务器中已有的 Git 工作项目，不必本地克隆或挂载。
+          - 通过独立工作区查看分支图、状态、差异、提交历史和同步操作。
+          - 依赖系统 OpenSSH、已验证的主机密钥与密钥/SSH agent 认证；暂不支持应用内交互密码及 MFA。
+          - 原有本地仓库、多项目工作台和迷你快捷工具栏保留。
+
+          ## 下载与验证
+          Windows 10/11 x64：安装版或便携版，内置 MinGit。
+          macOS 13+：Apple Silicon 与 Intel，DMG 或 ZIP；ad-hoc 签名，未公证。
+          各平台原生启动、原有本地 Git 基本操作、SSH IPC 隔离回归通过；SSH 的完整 Windows → Ubuntu 真实服务器场景尚需用户验证。
+          使用说明：https://github.com/sssjack/gitvista/blob/main/docs/remote-ssh-workspace.md
+          NOTES
+          gh release create v0.9.9 GitVista-0.9.9-* --target "$GITHUB_SHA" --title "GitVista 0.9.9" --notes-file /tmp/gitvista-release-notes.md --draft
+          gh release edit v0.9.9 --draft=false --latest
+          gh release view v0.9.9 --json tagName,isDraft,assets,url

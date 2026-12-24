@@ -1,6 +1,6 @@
 {
   "name": "gitvista",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "private": true,
   "description": "GitVista — 看清每一次变更",
   "author": "ChenKeXin",
@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "typecheck": "tsc --noEmit",
+    "test:local": "node scripts/test-local-workspace.mjs",
     "test:ssh": "node scripts/test-ssh-workspace.mjs",
     "build": "npm run typecheck && vite build && node scripts/build-electron.mjs",
     "start": "electron .",

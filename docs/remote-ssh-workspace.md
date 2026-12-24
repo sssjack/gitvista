@@ -34,4 +34,4 @@ npm run build
 
 The test exercises a disposable real Git worktree through the service's remote command boundary, including quote handling, untrusted input, historical diff, index guard, push, fetch and pull, conflict resolution, reset and disconnect. It does not change existing repositories or connect to external servers.
 
-For a native Windows release, verify the desktop UI with Windows OpenSSH against a disposable Linux repository, separately test an SSH alias, identity file, changed/unknown host keys, network loss, external IDE changes, and multiple projects before merging. The service does not bypass host-key verification.
+For a native Windows release, verify the desktop UI with Windows OpenSSH against a disposable Linux repository, separately test an SSH alias, identity file, changed/unknown host keys, network loss, external IDE changes, and multiple projects before treating SSH as a fully supported stable feature. The initial 0.9.9 release keeps SSH explicitly experimental. The service does not bypass host-key verification.
