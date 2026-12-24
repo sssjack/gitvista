@@ -5,7 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
-const tmp = realpathSync(mkdtempSync(path.join(tmpdir(), 'gv-local-regression-')));
+const tmp = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'gv-local-regression-')));
 const require = createRequire(import.meta.url);
 try {
   await build({stdin:{contents:"export * as git from './electron/git-service'; export * as workspace from './electron/workspace-service'; export * as settings from './electron/settings-service';",resolveDir:process.cwd()},outfile:path.join(tmp,'services.cjs'),bundle:true,platform:'node',format:'cjs'});
@@ -19,7 +19,7 @@ try {
   }
   const scan=await workspace.scanWorkspace(home);
   assert.equal(scan.repositories.length,2);
-  assert.equal((await git.openRepository(repo)).path,repo);
+  assert.equal(realpathSync.native((await git.openRepository(repo)).path),realpathSync.native(repo));
   const initial=await git.query(repo,{type:'snapshot',limit:20});
   assert.equal(initial.branch,'main');assert.equal(initial.files.length,0);
   const base=initial.commits[0].hash;

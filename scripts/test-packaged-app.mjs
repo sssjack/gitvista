@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 const executablePath = process.env.APP_EXECUTABLE;
 assert.ok(executablePath,'APP_EXECUTABLE required');
-const temp=realpathSync(mkdtempSync(path.join(tmpdir(),'gitvista-native-smoke-')));
+const temp=realpathSync.native(mkdtempSync(path.join(tmpdir(),'gitvista-native-smoke-')));
 const repo=path.join(temp,'repo');mkdirSync(repo);
 const raw=(...args)=>{const r=spawnSync('git',args,{cwd:repo,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
 raw('init','-b','main');raw('config','user.name','GitVista smoke');raw('config','user.email','test@example.invalid');writeFileSync(path.join(repo,'file.txt'),'base\n');raw('add','.');raw('commit','-m','base');

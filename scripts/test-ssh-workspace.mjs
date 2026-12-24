@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { build } from 'esbuild';
-const tmp = mkdtempSync(path.join(tmpdir(), 'gv-ssh-test-'));
+const tmp = realpathSync(mkdtempSync(path.join(tmpdir(), 'gv-ssh-test-')));
 try {
   await build({ entryPoints: ['electron/ssh-workspace.ts'], outfile: path.join(tmp,'service.cjs'), bundle:true, platform:'node', format:'cjs' });
   const { SshWorkspaceService,validateSshConfig,sshArguments } = (await import(path.join(tmp,'service.cjs'))).default;
@@ -65,6 +65,9 @@ try {
   await api.action(id,{type:'cherryPick',ref:commit});
   await api.action(id,{type:'branchRename',ref:'feature',name:'renamed'});
   await api.action(id,{type:'switch',ref:'main'});
+  // Cherry-pick can create a distinct commit even with the same patch. Merge it
+  // before asserting the safe, non-forced branch deletion.
+  await api.action(id,{type:'merge',ref:'renamed'});
   await api.action(id,{type:'branchDelete',ref:'renamed'});
   const bare = path.join(tmp,'upstream.git');execute(tmp,'init','--bare',bare);
   execute(repo,'remote','add','origin',bare);
