@@ -74,14 +74,14 @@
 
 ## 下载安装
 
-**最新版本：[GitVista 0.9.8](https://github.com/sssjack/gitvista/releases/latest)**
+**最新版本：[GitVista 0.9.9](https://github.com/sssjack/gitvista/releases/latest)**
 
 | 下载 | 大小 | 适合谁 |
 | --- | ---: | --- |
-| [**安装版** `GitVista-0.9.8-Setup-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-Setup-x64.exe) | 121 MiB | **推荐。** 有安装向导，可选安装目录，自动建桌面快捷方式 |
-| [**便携版** `GitVista-0.9.8-Windows-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-Windows-x64.exe) | 121 MiB | 放 U 盘带走，或不想动注册表 |
-| [**Mac · Apple Silicon** `GitVista-0.9.8-macOS-arm64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-arm64.dmg) | 122.07 MiB | M 系列芯片，macOS 13 或更新版本 |
-| [**Mac · Intel** `GitVista-0.9.8-macOS-x64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.8/GitVista-0.9.8-macOS-x64.dmg) | 127.31 MiB | Intel 芯片，macOS 13 或更新版本 |
+| [**安装版** `GitVista-0.9.9-Setup-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe) | 121.11 MiB | **推荐。** 有安装向导，可选安装目录，自动建桌面快捷方式 |
+| [**便携版** `GitVista-0.9.9-Windows-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Windows-x64.exe) | 120.91 MiB | 放 U 盘带走，或不想动注册表 |
+| [**Mac · Apple Silicon** `GitVista-0.9.9-macOS-arm64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg) | 122.09 MiB | M 系列芯片，macOS 13 或更新版本 |
+| [**Mac · Intel** `GitVista-0.9.9-macOS-x64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg) | 127.35 MiB | Intel 芯片，macOS 13 或更新版本 |
 
 [查看全部版本](https://github.com/sssjack/gitvista/releases) · [官网](https://sssjack.github.io/gitvista/)
 
