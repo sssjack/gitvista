@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
 <title>GitVista — 看清每一次变更，再放心按下提交 | Windows / macOS Git 桌面工作台</title>
 <meta name="description" content="GitVista 是面向 Windows 和 macOS 的 Git 桌面工作台：Windows 内置 MinGit、macOS 使用本机 Git、多仓库统一工作区、推送前逐项预览、迷你横条快捷提交、12 套主题、中英双语。附带资源占用实测报告与完整使用说明。" />
@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="assets/download-menu.css" />
 <link rel="stylesheet" href="assets/language.css" />
 <script src="assets/language.js" defer></script>
+<link rel="stylesheet" href="assets/mobile.css" />
+<script src="assets/mobile.js" defer></script>
 <script src="assets/download-menu.js" defer></script>
 <script>
 // 在首屏绘制前套用主题，避免刷新时闪一下另一种配色。
@@ -39,7 +41,7 @@
 })();
 </script>
 </head>
-<body>
+<body data-zoom-hint="该截图可点击放大">
 
 <!-- ============================================================ 导航 -->
 <header class="nav">
@@ -56,6 +58,19 @@
       <a href="#report">实测报告</a>
       <a href="#guide">使用说明</a>
     </nav>
+    <details class="mobile-menu">
+      <summary aria-label="网站导航" title="目录">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </summary>
+      <nav class="mobile-sections" aria-label="网站导航">
+      <a href="#why">优势</a>
+      <a href="#scenes">场景</a>
+      <a href="#features">功能</a>
+      <a href="#compare">对比</a>
+      <a href="#report">实测报告</a>
+      <a href="#guide">使用说明</a>
+    <a href="#download">下载安装</a></nav>
+    </details>
     <details class="language-picker">
       <summary aria-label="选择语言" title="选择语言"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></svg><span>中文</span></summary>
       <nav aria-label="选择语言" class="language-options"><a href="index.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="en.html" lang="en" hreflang="en">English</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a></nav>
@@ -381,7 +396,8 @@
       <p>下表按各产品公开资料与其官方文档整理，只对比公开、可验证的能力。勾选与部分支持的区别写在注解里。</p>
     </div>
 
-    <div class="table-scroll">
+    <p class="mobile-table-hint"><span aria-hidden="true">↔</span> 上下滑动浏览，左右滑动比较其他客户端</p>
+    <div class="table-scroll table-comparison" tabindex="0" role="region" aria-label="横向滑动查看更多列">
       <table class="cmp">
         <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">GitVista 与常见 Git 客户端功能对比</caption>
         <thead>
@@ -582,7 +598,7 @@
       <div class="panel">
         <h3>各使用场景私有内存（MiB）</h3>
         <p style="font-size:13.3px;color:var(--text-muted)">每场景 5 次采样均值。此轮 Windows 将主窗口判为隐藏/被遮挡，因此主窗口数据只作为后台数据，不作为前台低内存宣传。</p>
-        <div class="table-scroll" style="margin-top:18px;border-radius:6px">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="横向滑动查看更多列" style="margin-top:18px;border-radius:6px">
           <table class="cmp" style="min-width:0;font-size:12.8px">
             <thead>
               <tr><th scope="col">场景</th><th scope="col">0.9.7</th><th scope="col" class="col-us">0.9.8</th><th scope="col">变化</th></tr>
@@ -700,7 +716,7 @@
         <div class="step-n">4</div>
         <div>
           <h3>获取、拉取、提交、推送，四个动作的分工</h3>
-          <div class="table-scroll" style="margin-top:14px;border-radius:6px">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="横向滑动查看更多列" style="margin-top:14px;border-radius:6px">
             <table class="cmp" style="min-width:0;font-size:13.2px">
               <thead><tr><th scope="col">动作</th><th scope="col">通俗解释</th></tr></thead>
               <tbody>
