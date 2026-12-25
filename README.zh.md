@@ -294,6 +294,19 @@ Windows 打包会获取并验证 MinGit 2.47.1；macOS 不携带 Windows Git，�
 
 用着不顺手、发现 bug、想要什么功能，都欢迎开 [Issue](https://github.com/sssjack/gitvista/issues) 说一声。觉得还行的话，点个 ⭐ 让更多人看到。
 
+## Star 增长趋势
+
+查看 GitVista 在 GitHub 上的 Star 数量变化。每日检查 GitHub，数量变化时自动更新图表。
+
+<a href="https://github.com/sssjack/gitvista/blob/main/docs/star-history/history.json">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/star-history/chart-dark.svg">
+    <img alt="GitVista GitHub Star 增长趋势图" src="docs/star-history/chart-light.svg" width="800">
+  </picture>
+</a>
+
+初始历史根据现有 Star 重建，后续记录实际观察到的总数。初始历史可能不包含已经取消的 Star。 [查看趋势数据](docs/star-history/history.json) · [去 GitHub 点 Star](https://github.com/sssjack/gitvista)
+
 ## 许可证
 
 本项目采用 **MIT 许可证**，见 [LICENSE](LICENSE)。你可以自由使用、修改、分发，包括商业用途，只需保留版权声明与许可证原文。第三方依赖遵循各自许可证。

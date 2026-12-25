@@ -1,0 +1,41 @@
+name: Update GitVista star history
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/star-history.yml'
+      - 'docs/star-history/update.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitvista-star-history
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh chart from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 docs/star-history/update.py --refresh
+      - name: Save changed observations
+        run: |
+          git add docs/star-history/history.json docs/star-history/chart-light.svg docs/star-history/chart-dark.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: update GitVista star history'
+          git pull --rebase origin main
+          git push origin HEAD:main

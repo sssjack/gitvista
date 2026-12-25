@@ -294,6 +294,19 @@ Windows のパッケージ作成時には MinGit 2.47.1 を取得して検証し
 
 使いにくいところ、バグ、追加してほしい機能があれば、ぜひ [Issue](https://github.com/sssjack/gitvista/issues) でお知らせください。気に入ったら ⭐ を付けて、より多くの人に知ってもらえるとうれしいです。
 
+## Star の推移
+
+GitVista の GitHub Star 数の推移を確認できます。毎日 GitHub を確認し、数が変わった場合にグラフを更新します。
+
+<a href="https://github.com/sssjack/gitvista/blob/main/docs/star-history/history.json">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/star-history/chart-dark.svg">
+    <img alt="GitVista の GitHub Star 推移グラフ" src="docs/star-history/chart-light.svg" width="800">
+  </picture>
+</a>
+
+初期履歴は現在残っている Star から復元し、それ以降は観測した合計数を記録します。初期履歴に取り消された Star は含まれない場合があります。 [履歴データを見る](docs/star-history/history.json) · [GitHub で Star を付ける](https://github.com/sssjack/gitvista)
+
 ## ライセンス
 
 本プロジェクトは **MIT ライセンス** を採用しています。[LICENSE](LICENSE) を参照してください。著作権表示とライセンス原文を保持する限り、商用利用を含め、自由に使用・変更・配布できます。サードパーティの依存関係については、それぞれのライセンスに従います。

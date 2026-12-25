@@ -294,6 +294,19 @@ Cleanup only handles files whose ownership the app can verify. It preserves conf
 
 If something feels awkward, you find a bug or would like a feature, open an [Issue](https://github.com/sssjack/gitvista/issues). If you like the project, give it a ⭐ to help others discover it.
 
+## Star history
+
+Follow GitVista’s recorded GitHub star counts over time. The chart checks GitHub daily and updates when the count changes.
+
+<a href="https://github.com/sssjack/gitvista/blob/main/docs/star-history/history.json">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/star-history/chart-dark.svg">
+    <img alt="GitVista GitHub star history chart" src="docs/star-history/chart-light.svg" width="800">
+  </picture>
+</a>
+
+The initial history is reconstructed from existing stars; subsequent points record observed total counts. Removed stars may not appear in the initial history. [View history data](docs/star-history/history.json) · [Star on GitHub](https://github.com/sssjack/gitvista)
+
 ## License
 
 This project is licensed under the **MIT license**; see [LICENSE](LICENSE). You may freely use, modify and distribute it, including commercially, as long as you retain the copyright notice and original license text. Third-party dependencies follow their respective licenses.

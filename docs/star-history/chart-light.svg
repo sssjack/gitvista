@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="384" viewBox="0 0 640 384" role="img" aria-labelledby="title desc">
+<title id="title">GitVista GitHub star history</title><desc id="desc">12 stars on 2026-12-25. 5 recorded observations since 2026-09-27.</desc>
+<rect width="640" height="384" rx="16" fill="#ffffff"/>
+<g font-family="system-ui,Segoe UI,sans-serif" fill="#1f2530">
+<text x="32" y="37" font-size="18" font-weight="600">GITVISTA · STAR HISTORY</text>
+<text x="32" y="88" font-size="38" font-weight="700">12 <tspan font-size="21" font-weight="500">stars</tspan></text>
+<text x="616" y="84" text-anchor="end" font-size="17" fill="#5b6478">Last recorded 2026-12-25</text>
+<line x1="55" x2="604" y1="309.0" y2="309.0" stroke="#d8dfea"/>
+<text x="44" y="314.0" text-anchor="end" font-size="18" fill="#5b6478">0</text>
+<line x1="55" x2="604" y1="271.0" y2="271.0" stroke="#d8dfea"/>
+<text x="44" y="276.0" text-anchor="end" font-size="18" fill="#5b6478">3</text>
+<line x1="55" x2="604" y1="233.0" y2="233.0" stroke="#d8dfea"/>
+<text x="44" y="238.0" text-anchor="end" font-size="18" fill="#5b6478">6</text>
+<line x1="55" x2="604" y1="195.0" y2="195.0" stroke="#d8dfea"/>
+<text x="44" y="200.0" text-anchor="end" font-size="18" fill="#5b6478">9</text>
+<line x1="55" x2="604" y1="157.0" y2="157.0" stroke="#d8dfea"/>
+<text x="44" y="162.0" text-anchor="end" font-size="18" fill="#5b6478">12</text>
+<line x1="55" x2="604" y1="119.0" y2="119.0" stroke="#d8dfea"/>
+<text x="44" y="124.0" text-anchor="end" font-size="18" fill="#5b6478">15</text>
+<path d="M 55.0 195.0 H 425.1 V 182.3 H 579.3 V 169.7 H 597.8 V 157.0 H 604.0 V 157.0 V 309 H 55 Z" fill="#3f5fd4" opacity=".11"/>
+<path d="M 55.0 195.0 H 425.1 V 182.3 H 579.3 V 169.7 H 597.8 V 157.0 H 604.0 V 157.0" fill="none" stroke="#3f5fd4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55.0" cy="195.0" r="4.5" fill="#3f5fd4" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="425.1" cy="182.3" r="4.5" fill="#3f5fd4" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="579.3" cy="169.7" r="4.5" fill="#3f5fd4" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="597.8" cy="157.0" r="4.5" fill="#3f5fd4" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="604.0" cy="157.0" r="4.5" fill="#3f5fd4" stroke="#ffffff" stroke-width="1.6"/>
+<text x="55.0" y="339" text-anchor="start" font-size="18" fill="#5b6478">09-27</text>
+<text x="233.9" y="339" text-anchor="middle" font-size="18" fill="#5b6478">10-26</text>
+<text x="418.9" y="339" text-anchor="middle" font-size="18" fill="#5b6478">11-25</text>
+<text x="604.0" y="339" text-anchor="end" font-size="18" fill="#5b6478">12-25</text>
+<text x="32" y="367" font-size="16" fill="#5b6478">Source: GitHub · Recorded counts</text>
+</g></svg>
