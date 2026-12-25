@@ -2,114 +2,114 @@
 
 # GitVista
 
-**简体中文** · [English](README.en.md) · [日本語](README.ja.md)
+[简体中文](README.zh.md) · **English** · [日本語](README.ja.md)
 
-**看清每一次变更，再放心按下提交。**
+**See every change clearly before you commit with confidence.**
 
-一个面向 Windows 和 macOS 的 Git 桌面工作台。看修改、查历史、管多个仓库，忙的时候还能缩成桌面上的一小条。
+A Git desktop workbench for Windows and macOS. Review changes, explore history and manage multiple repositories. When you're busy, it can shrink into a small bar at the edge of your desktop.
 
-**Windows 内置 Git · 多仓库工作区 · 先预览再推送 · 迷你快捷提交 · 中文 / English · 12 套主题**
+**Git included on Windows · Multi-repository workspace · Preview before pushing · Mini bar for quick commits · Chinese / English UI · 12 themes**
 
-[🌐 官网](https://sssjack.github.io/gitvista/) · [⬇️ 下载安装包](https://github.com/sssjack/gitvista/releases/latest) · [为什么用它](#为什么用它) · [开始使用](#开始使用) · [能力边界](#能力边界)
+[🌐 Official website](https://sssjack.github.io/gitvista/) · [⬇️ Download](https://github.com/sssjack/gitvista/releases/latest) · [Why GitVista?](#why-gitvista) · [Getting started](#getting-started) · [Scope and limitations](#scope-and-limitations)
 
 [![Release](https://img.shields.io/github/v/release/sssjack/gitvista?label=release&color=3f5fd4)](https://github.com/sssjack/gitvista/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-3f5fd4)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-3f5fd4)](#能力边界)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-3f5fd4)](#scope-and-limitations)
 
 </div>
 
-![GitVista 工作台：本地变更、历史和并排差异](docs/images/workbench-084.png)
+![GitVista workbench: local changes, history and side-by-side diffs](docs/images/workbench-084.png)
 
-*工作台示例图。截图使用演示数据；实际界面随版本持续改进。*
+*Example workbench. Screenshots use demonstration data; the actual interface evolves with each release.*
 
 ---
 
-## 30 秒说清楚
+## GitVista in 30 seconds
 
-**它解决什么？** 你可能也遇到过：改了几个项目，终端开了八个，最后不记得自己到底推了哪一个。GitVista 专门收拾这类"小事很多、切来切去"的日常。
+**What problem does it solve?** You've probably been there: several projects changed, eight terminals open, and no idea which repository you actually pushed. GitVista is designed for these busy, context-switching days.
 
-**装起来麻烦吗？** Windows 包内置 Git；Mac 版使用已安装的命令行工具或 Homebrew Git。两者都不需要 Node.js 或注册账号。
+**Is installation complicated?** The Windows packages include Git; macOS uses the installed command-line tools or Homebrew Git. Neither requires Node.js or an account.
 
-**要钱吗？** 不要。MIT 开源，想怎么用怎么用。
+**Does it cost anything?** No. It's open source under the MIT license.
 
-**那它有什么不一样？** 三件事，别的客户端要么没做，要么做得不够好：
+**What makes it different?** Three things that other clients either don't offer or don't handle as well:
 
-| 你可能受过的苦 | GitVista 怎么做 |
+| A frustration you may recognize | How GitVista addresses it |
 | --- | --- |
-| 好几个项目来回切窗口看 git 状态 | **打开父文件夹，子仓库全认出来。** 状态和历史放一屏，批量拉取，每个仓库单独报结果 |
-| 手快点了推送，事后才发现推错东西 | **推送前先给你一份清单。** 待推送的提交、暂存内容、目标远端都列出来；看完了内容又变了，会请你再看一遍 |
-| 只想提交一下，却要开一个大窗口 | **桌面边上一小条就够了。** 迷你横条支持快捷提交、拉取、推送预览，不用时磁吸收起，不占地方 |
+| Switching windows to check Git status across projects | **Open a parent folder and discover its repositories automatically.** See status and history together, pull in batches, and get a separate result for each repository. |
+| Pushing too quickly and discovering the wrong changes went out | **Review a checklist before pushing.** See commits to push, staged content and the destination. If anything changes after your review, you'll be asked to review it again. |
+| Opening a large window just to make a commit | **A small bar at the edge of your desktop is enough.** It supports quick commits, pulling and push previews, and snaps closed when not in use. |
 
-## 和常见 Git 客户端比一比
+## Compare with common Git clients
 
-下表按各产品公开资料整理，只对比公开、可验证的能力。GitVista 的位置很明确：**把本地 Git 操作做到顺手，不碰托管平台集成。**
+This table draws on publicly available product information and compares public, verifiable capabilities only. GitVista has a clear focus: **make local Git operations easy, without integrating with hosting platforms.**
 
-| 能力 | **GitVista** | GitHub Desktop | Sourcetree | GitKraken | Fork | TortoiseGit |
+| Capability | **GitVista** | GitHub Desktop | Sourcetree | GitKraken | Fork | TortoiseGit |
 | --- | --- | --- | --- | --- | --- | --- |
-| 价格 / 授权 | ✅ **免费 · MIT 开源** | 免费 | 免费 | 免费版 + 付费档 | 付费，有试用 | 免费开源 |
-| 内置 Git，免装免配 | ✅ **Windows 内置 MinGit 2.47.1；macOS 使用本机 Git** | 内置但隐藏 | 常需手动指向外部 Git | 倾向用系统 Git | 用系统 Git | 需自行装 Git for Windows |
-| 多仓库统一工作区 | ✅ **打开父目录自动发现，按仓库报结果** | ✗ | ✗ | ◐ 部分 | ✗ | ✗ |
-| 推送前逐项预览 | ✅ **列提交 + 暂存内容，内容变了要重确认** | ◐ | ✗ | ◐ | ◐ | ✗ |
-| 桌面迷你快捷入口 | ✅ **快捷提交 / 拉取 / 推送预览，可磁吸收起** | ✗ | ✗ | ✗ | ✗ | ✗ |
-| 免注册、免登录 | ✅ **无需账号，打开即用** | 需 GitHub 账号 | ✅ | 需账号 | ✅ | ✅ |
-| 界面语言 / 主题 | ✅ **中 / English；12 套主题；4 档字号** | 跟随系统 | 跟随系统 | 多主题 | 多主题 | 跟随系统 |
-| 大仓库分页与内存预算 | ✅ **分页 + 可见区渲染 + 取消过期读取** | ◐ | ◐ | ◐ | ◐ | ✗ |
-| 公开资源占用实测报告 | ✅ **含测试机配置、场景、采样方法与局限性** | ✗ | ✗ | ✗ | ✗ | ✗ |
-| 代码审查 / PR / Issue 集成 | ✗ 专注本地 Git | ✅ | ◐ | ✅ | ◐ | ✗ |
-| Linux / macOS | ◐ macOS 支持 Apple Silicon / Intel；暂无 Linux | ✅ | ✅ | ✅ | ✅ | ✗ |
+| Price / license | ✅ **Free · MIT open source** | Free | Free | Free tier + paid plans | Paid, with trial | Free and open source |
+| Git ready to use | ✅ **MinGit 2.47.1 bundled on Windows; system Git on macOS** | Bundled, but hidden | Often requires selecting external Git manually | Favors system Git | Uses system Git | Requires Git for Windows |
+| Unified multi-repository workspace | ✅ **Automatic discovery from parent folder; individual results** | ✗ | ✗ | ◐ Partial | ✗ | ✗ |
+| Itemized preview before pushing | ✅ **Lists commits and staged content; reconfirmation if changes occur** | ◐ | ✗ | ◐ | ◐ | ✗ |
+| Desktop mini bar | ✅ **Quick commit / pull / push preview; snaps closed at screen edge** | ✗ | ✗ | ✗ | ✗ | ✗ |
+| No registration or sign-in | ✅ **No account required; ready to use** | GitHub account required | ✅ | Account required | ✅ | ✅ |
+| UI languages / themes | ✅ **Chinese / English; 12 themes; 4 UI font sizes** | System preference | System preference | Multiple themes | Multiple themes | System preference |
+| Large repository pagination and memory budgets | ✅ **Pagination + viewport rendering + cancellation of stale reads** | ◐ | ◐ | ◐ | ◐ | ✗ |
+| Public resource usage report | ✅ **Test hardware, scenarios, sampling methods and limitations** | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Code review / PR / Issue integration | ✗ Focused on local Git | ✅ | ◐ | ✅ | ◐ | ✗ |
+| Linux / macOS | ◐ macOS on Apple Silicon / Intel; no Linux release yet | ✅ | ✅ | ✅ | ✅ | ✗ |
 
-✅ 支持 · ◐ 部分支持或需额外条件 · ✗ 不支持
+✅ Supported · ◐ Partial support or additional requirements · ✗ Not supported
 
-> 竞品信息来自各自公开文档，能力与价格随时可能变化，请以官方说明为准。
+> Competitor information comes from their public documentation. Features and pricing may change; please refer to each product's official information.
 
-## 为什么用它
+## Why GitVista?
 
-- **多个仓库，打开一个父文件夹就行。** 自动发现子仓库，统一看状态和历史；可以批量拉取、预览后推送，每个仓库都有自己的结果。谁成功、谁卡住，不用靠回忆。
-- **这次到底提交什么，先看清楚。** 工作区和暂存区分开展示，文件可勾选、差异可逐个查看。推送前核对提交、文件和目标；预览之后内容变了，会请你重新确认，避免"看的是 A，交上去的是 B"。
-- **查历史不必在几个窗口里来回跳。** 提交图、文件树、改动内容、完整历史源码联动显示。想查某个文件怎么变成今天这样，直接沿着历史往回看。
-- **主窗口大，桌面入口小。** 迷你横条支持拉取、查看最近提交、快捷提交和推送预览；贴到屏幕边缘还能收起来。它负责待命，不负责占据你的整张桌面。
-- **不用先给 Git 配一套入场仪式。** Windows 包自带 MinGit，打开本地仓库就能用；需要特殊配置时，也能指定本机完整 Git。
-- **眼睛和使用习惯都值得照顾。** 5 套浅色、7 套深色主题；中英文切换，四档界面字号，独立代码字号，自动换行和统一 / 并排差异。面板、历史列宽可以自己拖。
-- **资源占用有边界，也有账可查。** 历史按页读取，日志与图只绘制可见部分；大文件按页解析；过期查询取消，托盘暂停自动刷新。设置里能看内存、缓存并清理可重建内容。缓存可以长大，不能没人管。
+- **Many repositories, one parent folder.** Automatically discover child repositories and review status and history in one place. Pull in batches and preview before pushing, with separate results for every repository. See what succeeded and what is stuck without relying on memory.
+- **Know exactly what you're committing.** Working-tree and staged changes are shown separately; choose files and inspect each diff. Verify commits, files and destination before pushing. Changes after the preview trigger reconfirmation, so what you reviewed is what you submit.
+- **Explore history without jumping between windows.** The commit graph, file tree, changes and full historical source are linked. Follow a file's history to see how it reached its current state.
+- **A large main window, a small desktop entry point.** The mini bar supports pulling, viewing recent commits, quick commits and push previews. It can snap closed at the screen edge. It's available when needed without taking over your desktop.
+- **Skip the Git setup ritual.** The Windows package includes MinGit, so you can open a local repository immediately. You can also select a full system Git installation for special configurations.
+- **Make it comfortable for your eyes and workflow.** Five light themes and seven dark themes; Chinese and English UI, four interface font sizes, an independent code font size, word wrapping, and unified / split diffs. Resize panels and history columns as you like.
+- **Resource usage is bounded and documented.** History loads in pages; logs and graphs render only their visible areas. Large files are parsed page by page. Stale queries are canceled, and automatic refresh pauses in the tray. Settings show memory and cache usage and allow cleanup of rebuildable data. Cache growth should never go unmanaged.
 
-它直接调用 Git，不需要你再启动数据库或部署独立后端。代码阅读和仓库分析在本地完成；拉取、推送仍通过你配置的远端与认证方式。
+GitVista invokes Git directly, without a database or separately deployed backend. Code reading and repository analysis for local repositories happen locally; pulls and pushes use your configured remotes and authentication methods.
 
-## 下载安装
+## Download and install
 
-**最新版本：[GitVista 0.9.9](https://github.com/sssjack/gitvista/releases/latest)**
+**Latest version: [GitVista 0.9.9](https://github.com/sssjack/gitvista/releases/latest)**
 
-| 下载 | 大小 | 适合谁 |
+| Download | Size | Best for |
 | --- | ---: | --- |
-| [**安装版** `GitVista-0.9.9-Setup-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe) | 121.11 MiB | **推荐。** 有安装向导，可选安装目录，自动建桌面快捷方式 |
-| [**便携版** `GitVista-0.9.9-Windows-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Windows-x64.exe) | 120.91 MiB | 放 U 盘带走，或不想动注册表 |
-| [**Mac · Apple Silicon** `GitVista-0.9.9-macOS-arm64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg) | 122.09 MiB | M 系列芯片，macOS 13 或更新版本 |
-| [**Mac · Intel** `GitVista-0.9.9-macOS-x64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg) | 127.35 MiB | Intel 芯片，macOS 13 或更新版本 |
+| [**Installer** `GitVista-0.9.9-Setup-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Setup-x64.exe) | 121.11 MiB | **Recommended.** Installation wizard, selectable install directory, automatic desktop shortcut |
+| [**Portable** `GitVista-0.9.9-Windows-x64.exe`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-Windows-x64.exe) | 120.91 MiB | Carry on a USB drive or avoid modifying the registry |
+| [**Mac · Apple Silicon** `GitVista-0.9.9-macOS-arm64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg) | 122.09 MiB | M-series chips, macOS 13 or later |
+| [**Mac · Intel** `GitVista-0.9.9-macOS-x64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg) | 127.35 MiB | Intel chips, macOS 13 or later |
 
-[查看全部版本](https://github.com/sssjack/gitvista/releases) · [官网](https://sssjack.github.io/gitvista/)
+[All releases](https://github.com/sssjack/gitvista/releases) · [Official website](https://sssjack.github.io/gitvista/)
 
-> 两个 Windows 包都内置 Git，**装完就能用，不需要先装 Git for Windows。**
+> Both Windows packages include Git. **Start using the app immediately, without installing Git for Windows first.**
 >
-> 便携包启动时要解压一次，日常频繁使用更推荐安装版——便携不是"零磁盘占用"的魔法，它只是少了一步安装。
+> The portable package extracts files at launch. For frequent daily use, we recommend the installer: portable doesn't mean zero disk usage, just one fewer installation step.
 
-### 想先看看长什么样
+### Want to see it first?
 
-[官网](https://sssjack.github.io/gitvista/) 有完整的功能说明、实测报告和使用教程，右上角还能切换明亮 / 深色主题。
+The [official website](https://sssjack.github.io/gitvista/) includes a full feature overview, measured resource usage and tutorials. Switch between light and dark themes in the upper-right corner.
 
-## 开始使用
+## Getting started
 
-### 路线一：直接下载（推荐）
+### Option 1: Download directly (recommended)
 
-**Windows：** 从上面的 [下载安装](#下载安装) 拿到安装器，双击，选好目录，下一步到底。默认建议装到 `D:\LenovoSoftstore\GitVista`，装完桌面会有 **GitVista** 快捷方式。
+**Windows:** Download the installer from [Download and install](#download-and-install), double-click it, select the directory and follow the wizard. The recommended default path is `D:\LenovoSoftstore\GitVista`. Installation creates a **GitVista** desktop shortcut.
 
-**macOS：** 在「关于本机」查看芯片，选择 Apple Silicon（M 系列）或 Intel 包。打开 DMG，将 **GitVista.app** 拖入 **Applications / 应用程序**，再从应用程序启动。Release 同时提供 ZIP 包。
+**macOS:** Check your chip using About This Mac, then choose the Apple Silicon (M-series) or Intel package. Open the DMG, drag **GitVista.app** into **Applications**, and launch it from Applications. ZIP packages are also available on the release page.
 
-Mac 版需要 Git：先在终端运行 `git --version`。尚未安装时运行 `xcode-select --install` 并完成系统安装，或使用已有的 Homebrew 执行 `brew install git`。应用会查找系统 Git、`/opt/homebrew/bin/git` 和 `/usr/local/bin/git`，也可在设置里指定路径。
+Git is required on macOS. Run `git --version` in Terminal first. If Git is not installed, run `xcode-select --install` and complete the system installation, or use your existing Homebrew installation with `brew install git`. The app looks for system Git, `/opt/homebrew/bin/git` and `/usr/local/bin/git`; you can also specify a path in settings.
 
-首次打开若提示开发者无法验证，请确认安装包来自本仓库，在「系统设置 → 隐私与安全性」选择「仍要打开」。本版只有 ad-hoc 签名，未经过 Apple 公证；参见 [Apple 打开应用说明](https://support.apple.com/zh-cn/102445)。
+If macOS says the developer cannot be verified when you first open GitVista, confirm that the package came from this repository and select Open Anyway in System Settings → Privacy & Security. This release uses ad-hoc signing only and has not been notarized by Apple. See [Apple's instructions for opening apps](https://support.apple.com/zh-cn/102445).
 
-### 路线二：从源码自己打包
+### Option 2: Build from source
 
-在 Windows、Node.js 22 或更新版本的兼容环境中：
+On Windows, with a compatible environment running Node.js 22 or later:
 
 ```powershell
 git clone https://github.com/sssjack/gitvista.git
@@ -118,115 +118,115 @@ npm ci
 npm run package
 ```
 
-成功后 `release/` 包含安装器、便携包和可直接运行的 `win-unpacked/`。
+After a successful build, `release/` contains the installer, portable package and runnable `win-unpacked/` directory.
 
-只需要本机安装，可走更短的路径：
+For local installation only, take a shorter route:
 
 ```powershell
 npm run package:dir
 npm run install:local
 ```
 
-本地安装脚本默认使用 `D:\LenovoSoftstore\GitVista\<版本号>`。先复制到临时安装目录并校验，再更新正式目录和固定桌面入口；安装成功后清理安全可删除的旧版。旧版仍在运行或目录中有用户额外文件时，会保留并记录原因。
+The local installation script uses `D:\LenovoSoftstore\GitVista\<version>` by default. It first copies and verifies files in a temporary installation directory, then updates the final directory and fixed desktop entry point. After successful installation, it removes old app-owned versions that are safe to delete. Running versions or directories containing additional user files are retained, and the reason is recorded.
 
-**同一台机器请选一种安装方式持续更新。** 安装器和本地安装脚本服务于不同使用场景，不建议交替覆盖同一个目录。打开新版前，先从托盘退出旧版，避免单实例机制又把旧窗口带回来。
+**Use one installation method consistently on the same machine.** The installer and local installation script serve different use cases; avoid alternating them over the same directory. Before launching the new version, quit the old version from the tray to prevent the single-instance mechanism from restoring the previous window.
 
-Mac 构建需要 macOS 13+、Node.js 22.12+ 和命令行工具：
+Building on Mac requires macOS 13+, Node.js 22.12+ and command-line tools:
 
 ```sh
 npm ci
-npm run package:mac              # Apple Silicon + Intel，DMG 和 ZIP
-npm run package:mac -- --arm64   # 只构建 Apple Silicon；Intel 用 --x64
+npm run package:mac              # Apple Silicon + Intel, DMG and ZIP
+npm run package:mac -- --arm64   # Apple Silicon only; use --x64 for Intel
 ```
 
-成功产物位于 `release/macos-<版本>-<构建标识>/`，不同构建分别保留。GitHub Actions 的 [macOS packages](https://github.com/sssjack/gitvista/actions/workflows/macos.yml) 会在两种芯片的原生 macOS 环境中构建并验证启动。Windows 的安装和清理脚本仅用于 Windows。
+Successful builds are saved under `release/macos-<version>-<build-id>/`, with each build retained separately. The GitHub Actions [macOS packages](https://github.com/sssjack/gitvista/actions/workflows/macos.yml) workflow builds and verifies launch on native macOS environments for both architectures. Windows installation and cleanup scripts are Windows-only.
 
-## 日常怎么用
+## Everyday workflow
 
-### 1. 打开仓库，或者一整个工作区
+### 1. Open a repository or an entire workspace
 
-- 打开有 `.git` 的目录，进入单仓库工作台。
-- 打开装着多个项目的父目录，进入多仓库工作区。
-- 也可以指定父目录克隆远端仓库，完成后自动打开。
-- 最近打开的位置保存在本机，最多 30 条。
+- Open a directory containing `.git` to enter the single-repository workbench.
+- Open a parent directory containing multiple projects to enter the multi-repository workspace.
+- You can also clone a remote repository into a specified parent directory and open it automatically when cloning completes.
+- Up to 30 recently opened locations are saved locally.
 
-多仓库批量操作按仓库报告成功、失败和跳过。它们不是一个跨仓库事务：某个仓库失败，不会撤回其他仓库已经完成的提交或推送。
+Multi-repository batch operations report success, failure and skipped status for each repository. They are not cross-repository transactions: a failure in one repository won't undo commits or pushes already completed in another.
 
-### SSH 远程工作区（0.9.9 新增 · 实验性）
+### SSH remote workspace (new in 0.9.9 · experimental)
 
-通过仓库选择菜单连接已有的 Linux Git 项目。在远端执行 Git，不需要在本地重复克隆，也不需要 SMB/SSHFS。支持密钥、SSH agent 或 `~/.ssh/config` 主机别名，以及状态、历史、差异、暂存提交、分支和常见同步、集成操作。原有本地工作区及迷你工具栏保留。详见 [SSH 远程工作区使用说明](docs/remote-ssh-workspace.md)。
+Connect to an existing Linux Git project from the repository selection menu. Git runs remotely, without cloning the repository locally or using SMB/SSHFS. Supports keys, SSH agent or host aliases in `~/.ssh/config`, and status, history, diffs, staging and committing, branches, and common synchronization and integration operations. The existing local workspace and mini bar remain available. See the [SSH remote workspace guide](docs/remote-ssh-workspace.md).
 
-### 2. 看修改，再提交
+### 2. Review changes, then commit
 
-左边选择文件，右边看差异。**Diff / Full Code** 切换差异和完整源码，**Unified / Split** 切换统一和并排视图。
+Select a file on the left and view its diff on the right. **Diff / Full Code** switches between changes and complete source; **Unified / Split** switches between unified and side-by-side diffs.
 
-勾选文件只是选择，并不等于已经暂存。你可以批量暂存、取消暂存、提交或修订上一次提交。迷你横条的 **Quick commit / 快捷提交** 会显示文件与来源，填写说明后创建本地提交；**本地提交成功，不等于已经推送到远端。**
+Checking a file selects it; it does not automatically stage it. You can stage and unstage files in batches, commit or amend the previous commit. The mini bar's **Quick commit** displays files and their sources, then creates a local commit using your message. **A successful local commit does not mean it has been pushed to the remote.**
 
-推送预览会列出待推送提交和暂存内容。执行前重新核对 HEAD、分支、远端及索引；内容变化就先刷新预览。未暂存的后续改动不会悄悄混进已审阅的暂存提交。
+The push preview lists commits to push and staged content. It rechecks HEAD, the branch, the remote and the index before executing. If anything changes, refresh the preview first. Later unstaged changes won't silently slip into the reviewed staged commit.
 
-### 3. 查历史，不把整个仓库塞进内存
+### 3. Explore history without loading the entire repository into memory
 
-历史支持文本、哈希、正则、分支、作者、日期和路径筛选。筛选查询作用于 Git 历史，不局限于当前页。
+History supports filtering by text, hash, regular expression, branch, author, date and path. Filters query Git history, not just the current page.
 
-- 提交历史每页最多 250 条，文件历史每页最多 100 条，支持前后翻页。
-- 提交图和列表只绘制可见部分；多仓库历史使用有限预读与游标归并。
-- 大文件和大 Diff 按最多 400 行或约 128 KiB 文本窗口分页，保留完整内容的翻页入口。
-- 分页边界处的语法颜色可能简化；大 Diff 的颜色统计以当前页为准，原始增删和行号仍保留。
+- Commit history displays up to 250 entries per page; file history up to 100, with previous and next page navigation.
+- Commit graphs and lists render only the visible area; multi-repository history uses bounded prefetching and cursor-based merging.
+- Large files and diffs are paginated into windows of up to 400 lines or approximately 128 KiB of text, while keeping the complete contents accessible through pagination.
+- Syntax highlighting may be simplified at page boundaries. Diff color statistics for large diffs refer to the current page; original additions, deletions and line numbers are preserved.
 
-拖动面板和列的分隔线即可调整空间。点击图上的节点或连线可定位相关提交；断开的父节点表示它位于当前结果之外，不代表提交丢了。
+Drag panel and column separators to adjust the layout. Click graph nodes or lines to locate related commits. A disconnected parent node is outside the current result set, not a lost commit.
 
-### 4. 获取、拉取、推送，三个动作各有分工
+### 4. Fetch, pull and push each have a different role
 
-| 动作 | 通俗解释 |
+| Action | What it means |
 | --- | --- |
-| Fetch / 获取 | 先看看远端有什么新东西，更新远端引用 |
-| Pull / 拉取 | 把远端变化整合到当前分支；默认仅快进，分叉时停下来 |
-| Commit / 提交 | 给本地修改留一个可追溯的版本 |
-| Push / 推送 | 把本地提交送到配置好的远端 |
+| Fetch | See what's new on the remote and update remote references |
+| Pull | Integrate remote changes into the current branch; defaults to fast-forward only and stops on divergence |
+| Commit | Create a traceable local version of your changes |
+| Push | Send local commits to the configured remote |
 
-工具箱还提供分支、标签、Stash、合并、普通变基、拣选、反向提交、重置、工作树、补丁和子模块操作。破坏性动作有确认，强制推送使用 `--force-with-lease`。
+The toolbox also provides branches, tags, stash, merge, ordinary rebase, cherry-pick, revert, reset, worktrees, patches and submodule operations. Destructive actions require confirmation; force push uses `--force-with-lease`.
 
-冲突可以选 ours / theirs，也可以手动编辑后标记解决，再继续当前 Git 操作。Git 的复杂情况不会因为换成按钮就自动消失，但至少可以把当前状态摆在眼前。
+For conflicts, select ours / theirs or manually edit and mark the conflict as resolved, then continue the current Git operation. Buttons don't eliminate Git's complex situations, but they can show you the current state clearly.
 
-### 5. 需要时展开，忙起来收好
+### 5. Expand when needed, collapse when busy
 
-- 标题栏 **—**：最小化到 Windows 任务栏或 macOS Dock。
-- 标题栏 **×**：默认询问退出或隐藏到系统托盘（macOS 为菜单栏），可记住选择。
-- **设置 → 常规**：以后想改关闭行为，随时回来改。
-- **Mini bar / 迷你横条**：第一次使用时才创建，悬停展开，靠近屏幕边缘可磁吸收起。
-- **只留托盘时**：暂停自动历史刷新；恢复窗口时重新读取。单仓库工作台长时间隐藏后，会释放已读取的历史、差异和源码数据，保留筛选位置和提交草稿。
+- Title bar **—**: minimize to the Windows taskbar or macOS Dock.
+- Title bar **×**: by default, asks whether to quit or hide in the system tray (menu bar on macOS), and can remember your choice.
+- **Settings → General**: change the close behavior at any time.
+- **Mini bar**: created on first use, expands on hover, snaps closed near the screen edge.
+- **Tray-only mode**: automatic history refresh pauses; data is reloaded when the window is restored. When the single-repository workbench is hidden for a long time, loaded history, diff and source data are released, while filter positions and commit drafts are preserved.
 
-![迷你横条示例](docs/images/mini-bar-084.png)
+![Mini bar example](docs/images/mini-bar-084.png)
 
-Git 写操作或设置保存未结束时，会阻止直接退出，避免手快关掉正在干活的程序。
+The app prevents immediate exit while Git writes or settings saves are in progress, so you don't accidentally close it in the middle of an operation.
 
-## 体积与内存：把数字摆出来
+## Size and memory: actual numbers
 
-**源码大小、开发目录大小、安装大小，是三本不同的账。** `node_modules`、历史安装包和测试浏览器目录不能全部算成"软件运行必需体积"。
+**Source size, development directory size and installed size are three separate measurements.** `node_modules`, historical packages and test browser directories cannot all be counted as storage required to run the app.
 
-本机 0.9.8 实测：源码与文档约 **4.85 MiB**，安装器 **121.09 MiB**，解压程序 **478.93 MiB**。前台主窗口私有内存均值约 **276 MiB**，托盘场景约 **205 MiB**。这是本机短时样本，仓库大小和使用方式都会影响结果。
+Measurements for **0.9.8** on the test machine: source and documentation approximately **4.85 MiB**, installer **121.09 MiB**, unpacked application **478.93 MiB**. Average private memory was approximately **276 MiB** with the main window in the foreground and **205 MiB** in the tray scenario. This is a short local sample; repository size and usage affect the results.
 
-完整的新旧版本对比与统计口径见 [资源占用实测报告](docs/resource-report-0.9.8.md)。报告列出测试机器、场景、采样方法与限制；不拿刚启动的一瞬间冒充全天平均值。
+See the [measured resource usage report](docs/resource-report-0.9.8.md) for the complete comparison between versions and measurement methodology. The report lists test hardware, scenarios, sampling methods and limitations; a single reading immediately after launch is not presented as an all-day average.
 
-GitVista 基于 Electron，带有浏览器运行时。它免部署、少配置，但不是几 MB 的原生小工具。我们更愿意把实际数字摆出来，而不是给"轻量"两个字装上美颜。
+GitVista is based on Electron and includes a browser runtime. It requires no separate deployment and little configuration, but it is not a native utility of just a few megabytes. We'd rather present the actual numbers than dress them up as "lightweight."
 
-**设置 → 常规 → 存储与性能** 可查看当前应用进程内存与缓存。HTTP 缓存预算为 32 MiB；可重建缓存合计超过 128 MiB 会安排下次启动维护。手动清理先处理 HTTP 与代码缓存，GPU 等原生缓存留到下次启动安全处理。仓库、提交草稿、设置不会因此被删除。
+**Settings → General → Storage and performance** displays the app's current process memory and cache usage. The HTTP cache budget is 32 MiB; if all rebuildable caches exceed 128 MiB, maintenance is scheduled for the next launch. Manual cleanup handles HTTP and code caches first; native caches such as GPU caches are safely processed at the next launch. Repositories, commit drafts and settings are not removed by this cleanup.
 
-### 越用越大，哪些会自动处理？
+### What is automatically maintained as usage grows?
 
-| 内容 | 处理方式 |
+| Data | How it is handled |
 | --- | --- |
-| 临时 Git 索引和预览对象 | 独立事务目录，正常结束回收；有所有权标记的安全遗留可恢复处理 |
-| 读取任务 | 合并相同查询，取消过期读取；全局进程、单仓库读取和输出缓冲均有预算 |
-| 历史与源码显示 | 有限分页、可见区域渲染、当前页解析，不无限追加界面内容 |
-| 旧安装和打包产物 | 校验成功后按归属清单清理；运行中的旧版和额外用户文件保留 |
-| 本地验证产物 | 统一标记目录，按保留规则、年龄和预算维护 |
-| 用户仓库的 `.git` 历史 | 属于用户数据，不为"瘦身"激进删除 |
-| npm / Electron / Playwright 全局缓存 | 属于构建机器共享缓存，不由应用启动时擅自清空 |
+| Temporary Git indexes and preview objects | Isolated transaction directories, reclaimed on successful completion; safe leftovers with ownership markers can be recovered and processed |
+| Read tasks | Identical queries are merged and stale reads canceled; global processes, per-repository reads and output buffers have limits |
+| History and source display | Bounded pagination, viewport rendering and current-page parsing, rather than appending UI content indefinitely |
+| Old installations and build outputs | Cleaned according to the ownership manifest after successful verification; running versions and extra user files are retained |
+| Local validation artifacts | Consistently marked directories, maintained according to retention rules, age and budget |
+| User repositories' `.git` history | User data; not aggressively deleted merely to reduce storage |
+| Global npm / Electron / Playwright caches | Shared build-machine caches, never arbitrarily cleared by the app on launch |
 
-旧版留下且无法确认归属的目录、可能用于恢复提交的索引会保守保留。自动清理的目标是收拾自己产生的垃圾，不是替你决定哪些文件"看起来没用"。
+Directories whose ownership cannot be established and indexes that may help recover commits are conservatively retained. Automatic cleanup should remove the application's own waste, not decide for you which files seem unnecessary.
 
-## 开发
+## Development
 
 ```powershell
 git clone https://github.com/sssjack/gitvista.git
@@ -235,65 +235,65 @@ npm ci
 npm run dev
 ```
 
-开发服务只监听 `127.0.0.1:5179`。修改主进程或预加载脚本后，需要重新构建并重启。
+The development server listens only on `127.0.0.1:5179`. Rebuild and restart after changing the main process or preload scripts.
 
-| 命令 | 用途 |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | 启动开发环境 |
-| `npm run typecheck` | 检查 TypeScript 类型 |
-| `npm run build` | 构建前端和 Electron 主进程 |
-| `npm run package:dir` | 生成可直接运行的解压程序 |
-| `npm run package` | 在 Windows 生成安装器和便携包；在 Mac 生成双架构 DMG / ZIP |
-| `npm run package:mac -- --arm64` | 在 Mac 上生成 Apple Silicon 包（Intel 使用 `--x64`） |
-| `npm run install:local` | 安装到本机并更新桌面快捷方式 |
-| `npm run clean:artifacts` | 安全清理项目构建及验证产物 |
-| `npm run validation:run -- <分组> node <本地脚本>` | 在带归属标记的目录中运行本地验证 |
+| `npm run dev` | Start the development environment |
+| `npm run typecheck` | Check TypeScript types |
+| `npm run build` | Build the frontend and Electron main process |
+| `npm run package:dir` | Generate the runnable unpacked application |
+| `npm run package` | Generate Windows installer and portable packages; on Mac generate both architectures' DMG / ZIP packages |
+| `npm run package:mac -- --arm64` | Generate the Apple Silicon package on Mac (use `--x64` for Intel) |
+| `npm run install:local` | Install locally and update the desktop shortcut |
+| `npm run clean:artifacts` | Safely clean project build and validation artifacts |
+| `npm run validation:run -- <group> node <local-script>` | Run local validation in a directory marked with ownership metadata |
 
-预览清理计划：
+Preview the cleanup plan:
 
 ```powershell
 npm run clean:artifacts -- -WhatIf
 ```
 
-安装脚本支持 `-KeepOldVersions` 与 `-SkipArtifactCleanup`；清理脚本支持调整保留数量。测试脚本和测试目录只保留在本地，不提交到 Git。新的验证脚本应将临时仓库、截图和浏览器配置放在 `GITVISTA_VALIDATION_DIR` 下。
+The installation script supports `-KeepOldVersions` and `-SkipArtifactCleanup`; the cleanup script supports adjusting how many artifacts are retained. Local-only test scripts and test directories are not committed to Git. New validation scripts should put temporary repositories, screenshots and browser profiles under `GITVISTA_VALIDATION_DIR`.
 
-Windows 打包会获取并验证 MinGit 2.47.1；macOS 不携带 Windows Git，使用本机 Git。已有可用版本会复用；下载或构建失败不会替换上一份成功产物。发布包只带应用构建结果与运行所需文件，不夹带开发用的整套 `node_modules`。
+Windows packaging fetches and verifies MinGit 2.47.1; macOS does not include Windows Git and uses system Git. Existing valid versions are reused, and failed downloads or builds won't replace the previous successful output. Release packages contain only the built application and files needed at runtime, not the complete development `node_modules` tree.
 
-### 代码在哪里
+### Where the code lives
 
-| 目录 | 职责 |
+| Directory | Responsibility |
 | --- | --- |
-| `electron/` | 窗口、Git 调用、任务调度、事务与缓存维护 |
-| `src/` | React 工作台、差异/历史阅读、迷你面板 |
-| `shared/` | 类型、设置约定、中英文文案 |
-| `scripts/` | 构建、安装、产物清理 |
-| `docs/` | 说明、截图和资源实测报告 |
+| `electron/` | Windows, Git invocation, task scheduling, transactions and cache maintenance |
+| `src/` | React workbench, diff/history viewing and mini panel |
+| `shared/` | Types, settings conventions, Chinese and English UI copy |
+| `scripts/` | Build, installation and artifact cleanup |
+| `docs/` | Guides, screenshots and measured resource usage report |
 
-## 能力边界
+## Scope and limitations
 
-说得清楚一点，省得你下载完才发现不合适。
+A few clear boundaries so you know what to expect before downloading.
 
-- 支持 **Windows x64** 和 **macOS 13+（Apple Silicon / Intel）**；暂无 Linux 发行包。
-- macOS 包使用临时签名（ad-hoc），尚未经过 Apple Developer ID 签名及公证；首次打开可能需要在「系统设置 → 隐私与安全性」允许打开。
-- 它是 Git 工作台，**不是 IDE**，也不是完整的代码编辑器。
-- 完整历史源码主要用于阅读，实际编辑入口集中在冲突处理。
-- 单文件文本读取有 4 MiB 限制；大差异会截断并提示，分页并不取消安全上限。
-- 不把二进制或无效 UTF-8 文件当普通文本保存。缺失 Git 对象会报告错误，不自动重置用户仓库。
-- 内置 MinGit 不含 Git Bash、Perl 扩展等完整环境；特殊钩子或工作流可在设置中指定系统 Git。
-- HTTPS Token / 密码只保留于应用本次运行的内存；系统凭据助手、SSH 和 Git 钩子仍遵循本机配置。
-- 多仓库批量操作不具备跨仓库回滚；推送失败不会撤销已经完成的本地提交。
-- 未经长期耐久测试，不宣称"零内存泄漏"。资源报告给出已测范围。
+- Supports **Windows x64** and **macOS 13+ (Apple Silicon / Intel)**; no Linux distribution yet.
+- macOS packages use ad-hoc signing and have not received Apple Developer ID signing or notarization. On initial launch, you may need to allow the app in System Settings → Privacy & Security.
+- This is a Git workbench, **not an IDE** or a full code editor.
+- Full historical source is primarily for reading; actual editing centers on conflict resolution.
+- Single-file text reads are limited to 4 MiB. Large diffs are truncated with a notice; pagination does not remove safety limits.
+- Binary and invalid UTF-8 files are not saved as ordinary text. Missing Git objects produce errors; user repositories are not automatically reset.
+- Bundled MinGit does not include the complete Git Bash or Perl extension environment. For special hooks or workflows, select system Git in settings.
+- HTTPS tokens and passwords are kept in memory only for the current app session; system credential helpers, SSH and Git hooks continue to follow the machine's configuration.
+- Multi-repository batch operations have no cross-repository rollback; a failed push does not undo completed local commits.
+- Without long-term endurance testing, we do not claim zero memory leaks. The resource report describes the measured scope.
 
-## 安全与数据
+## Security and data
 
-渲染进程使用沙箱和上下文隔离，关闭 Node 集成。主进程验证调用来源、路径和参数；Git 命令用参数数组执行，同仓库写操作串行，查询取消不会随意中止提交或推送。
+The renderer uses sandboxing and context isolation, with Node integration disabled. The main process validates the origin, paths and parameters of calls. Git commands use argument arrays, writes in the same repository are serialized, and query cancellation does not arbitrarily interrupt commits or pushes.
 
-清理只处理应用可确认归属的文件，保留配置和用户仓库，遇到目录联接、未知附加文件或恢复数据时宁可留下说明。应用内的 Git 子进程和用户钩子并不因此变成隔离容器。
+Cleanup only handles files whose ownership the app can verify. It preserves configuration and user repositories, and retains directory junctions, unknown extra files or recovery data with an explanation when in doubt. Git subprocesses and user hooks are not turned into sandboxed containers by the app.
 
-## 参与贡献
+## Contributing
 
-用着不顺手、发现 bug、想要什么功能，都欢迎开 [Issue](https://github.com/sssjack/gitvista/issues) 说一声。觉得还行的话，点个 ⭐ 让更多人看到。
+If something feels awkward, you find a bug or would like a feature, open an [Issue](https://github.com/sssjack/gitvista/issues). If you like the project, give it a ⭐ to help others discover it.
 
-## 许可证
+## License
 
-本项目采用 **MIT 许可证**，见 [LICENSE](LICENSE)。你可以自由使用、修改、分发，包括商业用途，只需保留版权声明与许可证原文。第三方依赖遵循各自许可证。
+This project is licensed under the **MIT license**; see [LICENSE](LICENSE). You may freely use, modify and distribute it, including commercially, as long as you retain the copyright notice and original license text. Third-party dependencies follow their respective licenses.

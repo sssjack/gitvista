@@ -2,7 +2,7 @@
 
 # GitVista
 
-[简体中文](README.md) · [English](README.en.md) · **日本語**
+[简体中文](README.zh.md) · [English](README.md) · **日本語**
 
 **一つひとつの変更を確認して、安心してコミット。**
 

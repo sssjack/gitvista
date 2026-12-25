@@ -2,7 +2,7 @@
 
 # GitVista
 
-[简体中文](README.md) · **English** · [日本語](README.ja.md)
+[简体中文](README.zh.md) · **English** · [日本語](README.ja.md)
 
 **See every change clearly before you commit with confidence.**
 
@@ -10,7 +10,7 @@ A Git desktop workbench for Windows and macOS. Review changes, explore history a
 
 **Git included on Windows · Multi-repository workspace · Preview before pushing · Mini bar for quick commits · Chinese / English UI · 12 themes**
 
-[🌐 Official website](https://sssjack.github.io/gitvista/en.html) · [⬇️ Download](https://github.com/sssjack/gitvista/releases/latest) · [Why GitVista?](#why-gitvista) · [Getting started](#getting-started) · [Scope and limitations](#scope-and-limitations)
+[🌐 Official website](https://sssjack.github.io/gitvista/) · [⬇️ Download](https://github.com/sssjack/gitvista/releases/latest) · [Why GitVista?](#why-gitvista) · [Getting started](#getting-started) · [Scope and limitations](#scope-and-limitations)
 
 [![Release](https://img.shields.io/github/v/release/sssjack/gitvista?label=release&color=3f5fd4)](https://github.com/sssjack/gitvista/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-3f5fd4)](LICENSE)
@@ -85,7 +85,7 @@ GitVista invokes Git directly, without a database or separately deployed backend
 | [**Mac · Apple Silicon** `GitVista-0.9.9-macOS-arm64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-arm64.dmg) | 122.09 MiB | M-series chips, macOS 13 or later |
 | [**Mac · Intel** `GitVista-0.9.9-macOS-x64.dmg`](https://github.com/sssjack/gitvista/releases/download/v0.9.9/GitVista-0.9.9-macOS-x64.dmg) | 127.35 MiB | Intel chips, macOS 13 or later |
 
-[All releases](https://github.com/sssjack/gitvista/releases) · [Official website](https://sssjack.github.io/gitvista/en.html)
+[All releases](https://github.com/sssjack/gitvista/releases) · [Official website](https://sssjack.github.io/gitvista/)
 
 > Both Windows packages include Git. **Start using the app immediately, without installing Git for Windows first.**
 >
@@ -93,7 +93,7 @@ GitVista invokes Git directly, without a database or separately deployed backend
 
 ### Want to see it first?
 
-The [official website](https://sssjack.github.io/gitvista/en.html) includes a full feature overview, measured resource usage and tutorials. Switch between light and dark themes in the upper-right corner.
+The [official website](https://sssjack.github.io/gitvista/) includes a full feature overview, measured resource usage and tutorials. Switch between light and dark themes in the upper-right corner.
 
 ## Getting started
 
