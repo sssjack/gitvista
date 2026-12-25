@@ -613,3 +613,74 @@ footer {
 .ssh-diagram > div { display: grid; gap: 5px; text-align: center; padding: 15px 18px; width: min(100%, 330px); border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
 .ssh-diagram > div b { font-size: 15px; }
 .ssh-diagram > div span, .ssh-diagram-link { color: var(--text-muted); font-size: 12px; }
+
+/* SSH overview uses text-only list entries, unlike screenshot feature rows.
+   Give the text its own flexible track rather than the 18px icon track. */
+#remote-ssh {
+  gap: clamp(28px, 4vw, 52px);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+#remote-ssh .feature-list { gap: 10px; margin: 20px 0; }
+#remote-ssh .feature-list li {
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+#remote-ssh .feature-list li::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: rotate(-45deg);
+  justify-self: center;
+  margin-top: 7px;
+}
+#remote-ssh .feature-list li > span {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#remote-ssh .feature-copy > p:last-child {
+  padding: 12px 14px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--accent-bg);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#remote-ssh .feature-copy > p:last-child a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+#remote-ssh .ssh-feature-diagram {
+  width: 100%;
+  margin: 0;
+  background: var(--panel);
+}
+#remote-ssh .ssh-feature-diagram .ssh-diagram {
+  padding: clamp(18px, 3vw, 34px);
+  gap: 12px;
+  background: radial-gradient(ellipse at 50% 0%, var(--accent-bg), transparent 72%), var(--panel-soft);
+}
+#remote-ssh .ssh-diagram > div {
+  width: min(100%, 340px);
+  min-width: 0;
+  padding: 18px 15px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+#remote-ssh .ssh-diagram > div:first-child { border-color: var(--accent-border); }
+#remote-ssh .ssh-diagram-link { color: var(--accent); font-weight: 600; }
+@media (max-width: 1000px) {
+  #remote-ssh { gap: 26px; }
+}
+@media (max-width: 900px) {
+  #remote-ssh { gap: 18px; scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px)); }
+  #remote-ssh .feature-list li { padding: 11px 12px; gap: 8px; }
+  #remote-ssh .feature-copy > p:last-child { font-size: 13px; line-height: 1.7; }
+}
